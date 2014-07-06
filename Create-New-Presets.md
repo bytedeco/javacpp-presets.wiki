@@ -21,8 +21,8 @@ The `cppbuild.sh` file
 The Bash script is the agent that takes care of building the native library itself. (To use Bash under Windows, we can install environments such as MSYS and Cygwin.) Ideally, it should do these three things:
 
   1. Acquire the source code somehow,
-  2. Build the library files someway, and
-  3. Install the header files and library files on the system somewhere.
+  2. Build the binary files someway, and
+  3. Install the header and library files in the `cppbuild/platform` subdirectory.
 
 Note that if the library can be installed in a portable fashion in some other way, we can use that method instead of hacking a script file together. Unfortunately, this is rarely the case. Eventually we will need to find a better alternative to Bash scripts. Gradle appears to be a good portable candidate that could not only obviate the need for Bash, but that could also take over the whole build process, including Java files currently assembled by Maven.
 
@@ -37,46 +37,50 @@ fi
 if [[ $PLATFORM == windows* ]]; then
     ZLIB_VERSION=128
     download http://zlib.net/zlib$ZLIB_VERSION-dll.zip zlib$ZLIB_VERSION-dll.zip
-    unzip zlib$ZLIB_VERSION-dll.zip -d zlib$ZLIB_VERSION-dll
+    mkdir -p $PLATFORM
+    cd $PLATFORM
+    unzip ../zlib$ZLIB_VERSION-dll.zip -d zlib$ZLIB_VERSION-dll
     cd zlib$ZLIB_VERSION-dll
-    INSTALL_DIR=/C/MinGW/local
 else
     ZLIB_VERSION=1.2.8
     download http://zlib.net/zlib-$ZLIB_VERSION.tar.gz zlib-$ZLIB_VERSION.tar.gz
-    tar -xzvf zlib-$ZLIB_VERSION.tar.gz
-    mv zlib-$ZLIB_VERSION zlib-$ZLIB_VERSION-$PLATFORM
-    cd zlib-$ZLIB_VERSION-$PLATFORM
+    mkdir -p $PLATFORM
+    cd $PLATFORM
+    tar -xzvf ../zlib-$ZLIB_VERSION.tar.gz
+    cd zlib-$ZLIB_VERSION
 fi
 
 case $PLATFORM in
     linux-x86)
-        CC="gcc -m32 -fPIC" ./configure --static --libdir=/usr/local/lib32/
+        CC="gcc -m32 -fPIC" ./configure --prefix=.. --static
         make -j4
-        sudo make install
+        make install
         ;;
     linux-x86_64)
-        CC="gcc -m64 -fPIC" ./configure --static --libdir=/usr/local/lib64/
+        CC="gcc -m64 -fPIC" ./configure --prefix=.. --static
         make -j4
-        sudo make install
+        make install
         ;;
     macosx-x86_64)
-        ./configure --static
+        ./configure --prefix=.. --static
         make -j4
-        sudo make install
+        make install
         ;;
     windows-x86)
-        mkdir -p $INSTALL_DIR
-        cp -r * $INSTALL_DIR
+        cp -r include ..
+        cp -r lib ..
+        mkdir -p ../bin
+        cp *.dll ../bin
         ;;
     *)
         echo "Error: Platform \"$PLATFORM\" is not supported"
         ;;
 esac
 
-cd ..
+cd ../..
 ```
 
-After calling `bash cppbuild.sh install zlib` from inside the parent directory of `javacpp-presets` it should successfully download, build, and install the library on the system, as desired.
+After calling `bash cppbuild.sh install zlib` from inside the parent directory of `javacpp-presets` it should successfully download, build, and install the library in the `cppbuild` subdirectory, as desired.
 
 
 The `pom.xml` file
@@ -141,7 +145,7 @@ Most of the `pom.xml` file is boilerplate that we cannot abstract away with Mave
 
 The Java configuration files
 ----------------------------
-Finally, we need to specify such things as the desired names of the target Java interface files, as well as the locations and names of C/C++ header files and native library files previously built and installed by the `cppbuild.sh` scripts. We place that information in Java source code files inside the `org.bytedeco.javacpp.presets` package, by convention, under the `src/main/java/org/bytedeco/javacpp/presets` subdirectory. For consistency, we should create one configuration file per native library file. In the case of the `zlib` library, which comes with only one library file, we could be satisfied with the following alone:
+Finally, we need to specify such things as the desired names of the target Java interface files, as well as the ones of C/C++ header files and native library files previously built and installed by the `cppbuild.sh` scripts. We place that information in Java source code files inside the `org.bytedeco.javacpp.presets` package, by convention, under the `src/main/java/org/bytedeco/javacpp/presets` subdirectory. For consistency, we should create one configuration file per native library file. In the case of the `zlib` library, which comes with only one library file, we could be satisfied with the following alone:
 
 ```java
 package org.bytedeco.javacpp.presets;
@@ -150,7 +154,7 @@ import org.bytedeco.javacpp.annotation.*;
 import org.bytedeco.javacpp.tools.*;
 
 @Properties(target="org.bytedeco.javacpp.zlib", value={@Platform(include="<zlib.h>", link="z@.1"),
-    @Platform(value="windows", link="zdll", preloadpath="C:/MinGW/local/", preload="zlib1")})
+    @Platform(value="windows", link="zdll", preload="zlib1")})
 public class zlib implements InfoMapper {
     public void map(InfoMap infoMap) {
         infoMap.put(new Info("ZEXTERN", "ZEXPORT", "z_const", "zlib_version").cppTypes().annotations())
