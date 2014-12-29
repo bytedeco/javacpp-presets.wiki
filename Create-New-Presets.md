@@ -29,9 +29,13 @@ Note that if the library can be installed in a portable fashion in some other wa
 Before this becomes a reality though, we are going to make do with `cppbuild.sh` files. For our small demo `zlib` library, it could look like this:
 
 ```bash
+#!/bin/bash
+# This file is meant to be included by the parent cppbuild.sh script
 if [[ -z "$PLATFORM" ]]; then
-    echo "This file is meant to be included by the parent cppbuild.sh script"
-    exit 1
+    pushd ..
+    bash cppbuild.sh "$@" zlib
+    popd
+    exit
 fi
 
 if [[ $PLATFORM == windows* ]]; then
@@ -51,6 +55,16 @@ else
 fi
 
 case $PLATFORM in
+    android-arm)
+        CC="$ANDROID_BIN-gcc" CFLAGS="--sysroot=$ANDROID_ROOT -DANDROID -fPIC -ffunction-sections -funwind-tables -fstack-protector -march=armv7-a -mfloat-abi=softfp -mfpu=vfpv3-d16 -fomit-frame-pointer -fstrict-aliasing -funswitch-loops -finline-limit=300" LDFLAGS="-nostdlib -Wl,--fix-cortex-a8" LIBS="-lgcc -ldl -lz -lm -lc" ./configure --prefix=.. --static
+        make -j4
+        make install
+        ;;
+    android-x86)
+        CC="$ANDROID_BIN-gcc" CFLAGS="--sysroot=$ANDROID_ROOT -DANDROID -fPIC -ffunction-sections -funwind-tables -fstack-protector -mssse3 -mfpmath=sse -fomit-frame-pointer -fstrict-aliasing -funswitch-loops -finline-limit=300" LDFLAGS="-nostdlib" LIBS="-lgcc -ldl -lz -lm -lc" ./configure --prefix=.. --static
+        make -j4
+        make install
+        ;;
     linux-x86)
         CC="gcc -m32 -fPIC" ./configure --prefix=.. --static
         make -j4
@@ -96,7 +110,7 @@ Most of the `pom.xml` file is boilerplate that we cannot abstract away with Mave
   <parent>
     <groupId>org.bytedeco</groupId>
     <artifactId>javacpp-presets</artifactId>
-    <version>0.8</version>
+    <version>0.10</version>
   </parent>
 
   <groupId>org.bytedeco.javacpp-presets</groupId>
