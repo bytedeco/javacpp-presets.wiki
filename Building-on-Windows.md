@@ -81,7 +81,7 @@ set TARGET_CPU=x64
 ```
 If everything went well during the previous step, build the Java part as follows:
 
-`mvn install --project .,leptonica,tesseract,etc`
+`mvn install --projects .,leptonica,tesseract,etc`
 
 Don't forget the period in the beginning of the projects list!
 
