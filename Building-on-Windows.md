@@ -62,7 +62,7 @@ _Windows SDK 8.1 no longer ships with a complete command-line build environment.
 
 ## Compilation of Javacpp-presets
 
-**Please note that you'll first need to compile and install the parent project - Javacpp.**
+**Please note that you'll first need to compile and install the parent project - [Javacpp](https://github.com/bytedeco/javacpp).**
 
 **Then proceed with the compilation of Javacpp-presets as follows:**
 * download or clone the latest source code and extract it to said `javacpp-presets`
