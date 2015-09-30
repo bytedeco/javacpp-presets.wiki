@@ -16,7 +16,7 @@ You'll need to install the following software packages first:
 
     Various projects will require additional tools to build properly - in particular, you'll need [tar](http://en.wikipedia.org/wiki/Tar_%28computing%29), [unzip](http://en.wikipedia.org/wiki/Info-ZIP#UnZip) and [patch](http://en.wikipedia.org/wiki/Patch_%28Unix%29). Open the MSYS2 console from "Start" menu and type in the following command:
 
-    `pacman -S tar unzip patch`
+    `pacman -S git tar unzip patch`
 
 * [Windows 7 Platform SDK](http://www.microsoft.com/en-us/download/details.aspx?id=8279) - _You may actually need another SDK if you're running another Windows version._
 
