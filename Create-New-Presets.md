@@ -13,7 +13,7 @@ Please make sure to install all the required software as indicated in their `REA
   2. Inside this new subdirectory, create new project files as described in detail in the following sections: the `cppbuild.sh` file, the `pom.xml` file, and the Java configuration files in the `org.bytedeco.javacpp.presets` package.
   3. After getting everything in a working order, send a pull request to have your code added to the main repository, and upload binary artifacts for your platform to the [Maven Central Repository](http://search.maven.org/) for others to enjoy!
 
-To make the explanations clearer, the sample content below was actually designed to build and wrap a small, simple, but popular library: [zlib](http://www.zlib.net/). (In fact, it comes bundled with the JDK as part of the [java.util.zip package](http://docs.oracle.com/javase/6/docs/api/java/util/zip/package-summary.html).) To get a quick impression of the whole procedure, please feel free to copy/paste into the appropriate files and try it out that way.
+To make the explanations clearer, the sample content below was actually designed to build and wrap a small, simple, but popular library: [zlib](http://www.zlib.net/). (In fact, it comes bundled with the JDK as part of the [java.util.zip package](http://docs.oracle.com/javase/7/docs/api/java/util/zip/package-summary.html).) To get a quick impression of the whole procedure, please feel free to copy/paste into the appropriate files and try it out that way.
 
 
 The `cppbuild.sh` file
@@ -110,7 +110,7 @@ Most of the `pom.xml` file is boilerplate that we cannot abstract away with Mave
   <parent>
     <groupId>org.bytedeco</groupId>
     <artifactId>javacpp-presets</artifactId>
-    <version>0.10</version>
+    <version>1.0</version>
   </parent>
 
   <groupId>org.bytedeco.javacpp-presets</groupId>
@@ -194,4 +194,6 @@ Now, inside the parent directory of `javacpp-presets`, after adding the module n
 
 When satisfied with the overall result, please send a pull request with your changes! Moreover, since portability is one of Java's main benefits, we should offer binaries for as many platforms as possible, so after obtaining an account to access the [Maven Central Repository](http://search.maven.org/), please consider going through all the steps detailed in the [Sonatype OSS Repository Hosting Guide](http://central.sonatype.org/pages/ossrh-guide.html) to deploy binaries for your platform. Hopefully other contributors will do the same for your library presets on their platforms.
 
-Thank your very much for your interest in this project, and please feel free to post your questions on [the mailing list](http://groups.google.com/group/javacpp-project) and [open new issues](https://github.com/bytedeco/javacpp-presets/issues) to communicate your suggestions.
+
+----
+Thank you very much for your interest in this project, and please feel free to post your questions on [the mailing list](http://groups.google.com/group/javacpp-project) and [open new issues](https://github.com/bytedeco/javacpp-presets/issues) to communicate your suggestions.
