@@ -2,16 +2,18 @@ Introduction
 ------------
 So you have a C/C++ library you would like to use from inside Java, but it is not yet available as part of the JavaCPP Presets? You have come to the right place!
 
-Since all JavaCPP Presets are currently defined using a set of `cppbuild.sh` Bash scripts and `pom.xml` Maven build files, the recommended way to get started while obtaining the latest versions of the parent script and build files is by first cloning the Git repositories:
+Since all JavaCPP Presets are currently defined using a set of `cppbuild.sh` Bash scripts and `pom.xml` Maven build files, the recommended way to get started while obtaining the latest versions of the parent script and build files is by first cloning the Git repositories and installating JavaCPP itself:
 ```bash
 $ git clone https://github.com/bytedeco/javacpp.git
 $ git clone https://github.com/bytedeco/javacpp-presets.git
+$ cd javacpp
+$ mvn clean install
 ```
-Please make sure to install all the required software as indicated in their `README.md` files. Then, to add new presets for a library inside the `javacpp-presets` directory:
+Please make sure to install all the required software as indicated in their `README.md` files and on the [[Build Environments]] page. Then, to add new presets for a library inside the `javacpp-presets` directory:
 
   1. Create a new subdirectory whose name corresponds to the desired final name of the JAR file and artifact, which should be all lowercase by convention.
   2. Inside this new subdirectory, create new project files as described in detail in the following sections: the `cppbuild.sh` file, the `pom.xml` file, and the Java configuration files in the `org.bytedeco.javacpp.presets` package.
-  3. After getting everything in a working order, send a pull request to have your code added to the main repository, and upload binary artifacts for your platform to the [Maven Central Repository](http://search.maven.org/) for others to enjoy!
+  3. After confirming that everything is in a working order by running both `bash cppbuild.sh install` and `mvn clean install` inside the `javacpp-presets` directory, send a pull request to have your code added to the main repository, and upload binary artifacts for your platform to the [Maven Central Repository](http://search.maven.org/) for others to enjoy!
 
 To make the explanations clearer, the sample content below was actually designed to build and wrap a small, simple, but popular library: [zlib](http://www.zlib.net/). (In fact, it comes bundled with the JDK as part of the [java.util.zip package](http://docs.oracle.com/javase/7/docs/api/java/util/zip/package-summary.html).) To get a quick impression of the whole procedure, please feel free to copy/paste into the appropriate files and try it out that way.
 
@@ -110,7 +112,7 @@ Most of the `pom.xml` file is boilerplate that we cannot abstract away with Mave
   <parent>
     <groupId>org.bytedeco</groupId>
     <artifactId>javacpp-presets</artifactId>
-    <version>1.0</version>
+    <version>1.2-SNAPSHOT</version>
   </parent>
 
   <groupId>org.bytedeco.javacpp-presets</groupId>
@@ -190,7 +192,7 @@ public class zlib implements InfoMapper {
 
 That file also contains information useful to the `Parser` specified via the `Info` configuration objects added to an `InfoMap` container through the `InfoMapper` interface. To understand how to use the annotations and configuration objects, [the API documentation of JavaCPP](http://bytedeco.org/javacpp/apidocs/) should come in handy during this phase.
 
-Now, inside the parent directory of `javacpp-presets`, after adding the module name `zlib` to the modules list in the parent `pom.xml` file, we can try to build the project by calling `mvn clean package --projects zlib`. If all goes well, we should see lines among the output of Maven that confirm that the target class and the native wrapping library get created. If you are having trouble getting JavaCPP to parse the header files or to generate proper interfaces for your libraries, please [open a new issue](https://github.com/bytedeco/javacpp/issues) about that so we can fix it.
+Now, inside the parent directory of `javacpp-presets`, after adding the module name `zlib` to the modules list in the parent `pom.xml` file, we can try to build the project by calling `mvn clean install --projects .,zlib`. If all goes well, we should see lines among the output of Maven that confirm that the target class and the native wrapping library get created. If you are having trouble getting JavaCPP to parse the header files or to generate proper interfaces for your libraries, please [open a new issue](https://github.com/bytedeco/javacpp/issues) about that so we can fix it.
 
 When satisfied with the overall result, please send a pull request with your changes! Moreover, since portability is one of Java's main benefits, we should offer binaries for as many platforms as possible, so after obtaining an account to access the [Maven Central Repository](http://search.maven.org/), please consider going through all the steps detailed in the [Sonatype OSS Repository Hosting Guide](http://central.sonatype.org/pages/ossrh-guide.html) to deploy binaries for your platform. Hopefully other contributors will do the same for your library presets on their platforms.
 

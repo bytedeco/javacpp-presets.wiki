@@ -3,6 +3,17 @@ Introduction
 This page contains a description of the environments that are used to build the JavaCPP Presets for [Android (ARM and x86)](#android-arm-and-x86), [Linux (x86 and x86_64)](#linux-x86-and-x86_64), [Mac OS X (x86_64)](#mac-os-x-x86_64), and [Windows (x86 and x86_64)](#windows-x86-and-x86_64). We also explain our choices given the requirements and provide some recommendations. Furthermore, JavaCPP is by no means limited to these platforms, so if you happen to know how to set up an environment for other platforms, by all means, please do add that information to this page to share with others. Thank you!
 
 
+Prerequisites for all platforms
+-------------------------------
+The build process for the modules of `javacpp-presets` usually depends on the same version of the `javacpp` module. To insure that you have the latest matching version of both, please execute the following before starting the build in the `javacpp-presets` directory:
+```bash
+$ git clone https://github.com/bytedeco/javacpp.git
+$ git clone https://github.com/bytedeco/javacpp-presets.git
+$ cd javacpp
+$ mvn clean install
+```
+
+
 Android (ARM and x86)
 ---------------------
 To produce native libraries for Android, we basically only need to install the JDK and the NDK, which is available for Linux, Mac OS X, and Windows. However, the build scripts of some libraries only run correctly under Linux, so we recommend using a recent distribution of Linux (such as Fedora or Ubuntu) as build environment for Android.
@@ -15,14 +26,14 @@ To produce native libraries for Android, we basically only need to install the J
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
 $ ANDROID_NDK=/path/to/android-ndk/ bash cppbuild.sh -platform android-xxx install
-$ mvn clean install -Pandroid-xxx -Dplatform.root=/path/to/android-ndk/
+$ mvn clean install -Djavacpp.platform=android-xxx -Djavacpp.platform.root=/path/to/android-ndk/ -Djavacpp.platform.compiler=/path/to/target-g++
 ```
-where `android-xxx` is either `android-arm` or `android-x86`.
+where `android-xxx` is either `android-arm` or `android-x86`, and where `target-g++` is either `arm-linux-androideabi-g++` or `i686-linux-android-g++`.
 
 
 Linux (x86 and x86_64)
 ----------------------
-To produce native libraries that can run on the largest possible number of Linux installations out there, it is recommended to build under CentOS 6. This is because it relies on an old enough version of glibc, which nevertheless works for all the libraries found in the JavaCPP Presets, and since newer versions of glibc are backward compatible, all recent distributions of Linux should support the binaries generated. We do not actually need to install CentOS 6 though. Pretty much any recent distribution of Linux comes with a package for [Docker](https://www.docker.com/). It is also possible to map existing directories, for example `/usr/local/cuda` as shown in the steps below, to reuse an existing [CUDA](https://developer.nvidia.com/cuda-downloads) installation and any other set of files for the purpose of the build.
+To produce native libraries that can run on the largest possible number of Linux installations out there, it is recommended to build under CentOS 6. This is because it relies on an old enough version of glibc, which nevertheless works for all the libraries found in the JavaCPP Presets, and since newer versions of glibc are backward compatible, all recent distributions of Linux should support the binaries generated. We do not actually need to install CentOS 6 though. Pretty much any recent distribution of Linux comes with a package for [Docker](https://www.docker.com/). It is also possible to map existing directories, for example `/usr/local/cuda` as shown in the steps below, to reuse an existing [Bazel](http://bazel.io/docs/install.html) or [CUDA](https://developer.nvidia.com/cuda-downloads) installation and any other set of files for the purpose of the build.
 
 ### Preparations
 1. Install Docker under, for example, Fedora and Ubuntu, respectively:
@@ -42,14 +53,15 @@ To produce native libraries that can run on the largest possible number of Linux
 3. Start the container for CentOS 6 (the command might be `docker.io` instead of `docker`):
 
     ```bash
-    $ sudo docker run -it -v /usr/local/cuda:/usr/local/cuda centos:6 /bin/bash
+    $ sudo docker run -it -v /usr/local/lib/bazel:/usr/local/lib/bazel -v /usr/local/cuda:/usr/local/cuda centos:6 /bin/bash
     ```
 
 4. Finally, inside the container, we need to install a bunch of things:
 
     ```bash
+    $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install epel-release
-    $ yum install java-1.7.0-openjdk-devel clang wget unzip tar bzip2 gzip xz patch make cmake perl nasm yasm freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
+    $ yum install java-1.8.0-openjdk-devel clang wget unzip tar bzip2 gzip xz patch make cmake perl nasm yasm freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
 
     $ cd /root/
     $ wget https://www.softwarecollections.org/en/scls/rhscl/rh-java-common/epel-6-x86_64/download/rhscl-rh-java-common-epel-6-x86_64.noarch.rpm
@@ -71,7 +83,7 @@ To produce native libraries that can run on the largest possible number of Linux
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
 $ bash cppbuild.sh -platform linux-xxx install
-$ mvn clean install -Dplatform=linux-xxx
+$ mvn clean install -Djavacpp.platform=linux-xxx
 ```
 where `linux-xxx` is either `linux-x86` or `linux-x86_64`.
 
@@ -87,7 +99,7 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
     ```bash
     $ brew install caskroom/cask/brew-cask
     $ brew cask install cuda java
-    $ brew install cmake libusb maven nasm yasm xz
+    $ brew install bazel cmake libusb maven nasm yasm xz
     ```
 
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
@@ -116,7 +128,7 @@ Visual Studio Community 2013 is the first free version to have been decently bun
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
 $ bash cppbuild.sh -platform windows-xxx install
-$ mvn clean install -Dplatform=windows-xxx
+$ mvn clean install -Djavacpp.platform=windows-xxx
 ```
 where `windows-xxx` is either `windows-x86` or `windows-x86_64`. Run the builds for `windows-x86` inside the "MINGW32" window, and the ones for `windows-x86_64` in the "MINGW64" one.
 
