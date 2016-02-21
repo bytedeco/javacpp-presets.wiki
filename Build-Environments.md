@@ -83,7 +83,7 @@ To produce native libraries that can run on the largest possible number of Linux
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
 $ bash cppbuild.sh -platform linux-xxx install
-$ mvn clean install -Djavacpp.platform=linux-xxx
+$ mvn clean install -Djavacpp.platform=linux-xxx -Djavacpp.platform.dependency=false
 ```
 where `linux-xxx` is either `linux-x86` or `linux-x86_64`.
 
