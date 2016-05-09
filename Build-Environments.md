@@ -1,6 +1,6 @@
 Introduction
 ------------
-This page contains a description of the environments that are used to build the JavaCPP Presets for [Android (ARM and x86)](#android-arm-and-x86), [Linux (x86 and x86_64)](#linux-x86-and-x86_64), [Linux (arm)](#linux-arm), [Mac OS X (x86_64)](#mac-os-x-x86_64), and [Windows (x86 and x86_64)](#windows-x86-and-x86_64). We also explain our choices given the requirements and provide some recommendations. Furthermore, JavaCPP is by no means limited to these platforms, so if you happen to know how to set up an environment for other platforms, by all means, please do add that information to this page to share with others. Thank you!
+This page contains a description of the environments that are used to build the JavaCPP Presets for [Android (ARM and x86)](#android-arm-and-x86), [Linux (x86 and x86_64)](#linux-x86-and-x86_64), [Linux (ARM)](#linux-arm), [Mac OS X (x86_64)](#mac-os-x-x86_64), and [Windows (x86 and x86_64)](#windows-x86-and-x86_64). We also explain our choices given the requirements and provide some recommendations. Furthermore, JavaCPP is by no means limited to these platforms, so if you happen to know how to set up an environment for other platforms, by all means, please do add that information to this page to share with others. Thank you!
 
 
 Prerequisites for all platforms
@@ -33,7 +33,7 @@ where `android-xxx` is either `android-arm` or `android-x86`, and where `target-
 
 Linux (x86 and x86_64)
 ----------------------
-To produce native libraries that can run on the largest possible number of Linux installations out there, it is recommended to build under CentOS 6. This is because it relies on an old enough version of glibc, which nevertheless works for all the libraries found in the JavaCPP Presets, and since newer versions of glibc are backward compatible, all recent distributions of Linux should support the binaries generated. We do not actually need to install CentOS 6 though. Pretty much any recent distribution of Linux comes with a package for [Docker](https://www.docker.com/). It is also possible to map existing directories, for example `/usr/local/cuda` as shown in the steps below, to reuse an existing [Bazel](http://bazel.io/docs/install.html) or [CUDA](https://developer.nvidia.com/cuda-downloads) installation and any other set of files for the purpose of the build.
+To produce native libraries that can run on the largest possible number of Linux installations out there, it is recommended to build under CentOS 7. This is because it relies on an old enough version of glibc, which nevertheless works for all the libraries found in the JavaCPP Presets, and since newer versions of glibc are backward compatible, all recent distributions of Linux should support the binaries generated. We do not actually need to install CentOS 7 though. Pretty much any recent distribution of Linux comes with a package for [Docker](https://www.docker.com/). It is also possible to map existing directories, for example `/usr/local/lib/bazel` and `/usr/local/cuda` as shown in the steps below, to reuse an existing [Bazel](http://bazel.io/docs/install.html) or [CUDA](https://developer.nvidia.com/cuda-downloads) installation as well as any other set of files for the purpose of the build.
 
 ### Preparations
 1. Install Docker under, for example, Fedora and Ubuntu, respectively:
@@ -50,10 +50,10 @@ To produce native libraries that can run on the largest possible number of Linux
     $ sudo systemctl start docker
     ```
 
-3. Start the container for CentOS 6 (the command might be `docker.io` instead of `docker`):
+3. Start the container for CentOS 7 (the command might be `docker.io` instead of `docker`):
 
     ```bash
-    $ sudo docker run -it -v /usr/local/lib/bazel:/usr/local/lib/bazel -v /usr/local/cuda:/usr/local/cuda centos:6 /bin/bash
+    $ sudo docker run --privileged -it -v /usr/local/lib/bazel:/usr/local/lib/bazel -v /usr/local/cuda:/usr/local/cuda centos:7 /bin/bash
     ```
 
 4. Finally, inside the container, we need to install a bunch of things:
@@ -61,23 +61,8 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install epel-release
-    $ yum install java-1.8.0-openjdk-devel clang wget unzip tar bzip2 gzip xz patch make cmake perl nasm yasm freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
-
-    $ cd /root/
-    $ wget https://www.softwarecollections.org/en/scls/rhscl/rh-java-common/epel-6-x86_64/download/rhscl-rh-java-common-epel-6-x86_64.noarch.rpm
-    $ wget https://www.softwarecollections.org/en/scls/rhscl/maven30/epel-6-x86_64/download/rhscl-maven30-epel-6-x86_64.noarch.rpm
-    $ wget https://www.softwarecollections.org/en/scls/rhscl/python27/epel-6-x86_64/download/rhscl-python27-epel-6-x86_64.noarch.rpm
-    $ yum install scl-utils *.rpm
-
-    $ cd /etc/yum.repos.d/
-    $ wget https://linuxsoft.cern.ch/cern/devtoolset/slc6-devtoolset.repo
-    $ rpm --import https://linuxsoft.cern.ch/cern/slc6X/x86_64/RPM-GPG-KEY-cern
-
-    $ yum install devtoolset-2 maven30 python27
-
+    $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch make cmake perl nasm yasm atlas-devel openblas-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
-
-    $ scl enable devtoolset-2 maven30 python27 bash
     ```
 
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
@@ -87,8 +72,9 @@ $ mvn clean install -Djavacpp.platform=linux-xxx -Djavacpp.platform.dependency=f
 ```
 where `linux-xxx` is either `linux-x86` or `linux-x86_64`.
 
-Linux (arm)
-----------------------
+
+Linux (ARM)
+-----------
 There are a growing number of arm platforms running Linux, though testing of this build has mainly focussed on the Pi family of products. Compiling natively on these platforms can be quite time consuming, and as well to automate the build process, the build setup here relies on cross-compiling for the target arm platform. This has been tested using Ubuntu x64 15.10, but it should be reasonably similar approach for other host OS's. 
 
 You'll need to have setup a build environment with the usual packages (pkgconfig, build-essentials, yasm, nasm, maven3, etc). The major addition you'll need is a set of cross compilers: arm-linux-gnueabihf-gcc, arm-linux-gnueabihf-g++ and arm-linux-gnueabihf-cpp. It's best to get these via your OS's package manager, as there are other dependencies for these. 
@@ -135,6 +121,7 @@ Hopefully that all runs OK, and then in ./javacv/target/javacv-bin.zip you shoul
 
 If you want to try alternative flags, you need to modify in javacpp, ./src/main/resources/org/bytedeco/javacpp/properties/linux-armhf.properties and then in javacpp-presets any project cppbuild.sh file where you want to update too (e.g. ./opencv/cppbuild.sh linux-armhf section). For newer Pis on arm7 it does look like there are potential performance gains in armv7 and neon flags, and using a newer compiler rather than the bcm2708 build used here may further improve things (some earlier builds specific for armv7 did look faster). Also if you are using onboard picam devices, make sure you load the module with "modprobe bcm2835-v4l2 max_video_width=2592 max_video_height=1944" - this way if you test just using OpenCV or FFMPEG grabber you should get at least 30fps as a start point. The more computation you then do on each frame, the more this will drop.
 
+
 Mac OS X (x86_64)
 -----------------
 OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully and properly, so to preserve your sanity, we do not recommend trying to build or use the JavaCPP Presets on any older versions of Mac OS X.
@@ -146,7 +133,7 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
     ```bash
     $ brew install caskroom/cask/brew-cask
     $ brew cask install cuda java
-    $ brew install bazel cmake libusb maven nasm yasm xz
+    $ brew install clang-omp swig bazel cmake libusb maven nasm yasm xz
     ```
 
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
