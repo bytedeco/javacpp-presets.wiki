@@ -128,12 +128,17 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
 
 ### Preparations
 1. Install [Xcode](https://developer.apple.com/xcode/) and [Homebrew](http://brew.sh/)
-2. Run the following commands to install the JDK, among other things Apple left out of Xcode:
+2. Ensure the command line tools for Xcode are installed
+
+    ```bash
+    $ xcode-select --install
+    ```
+3. Run the following commands to install the JDK, among other things Apple left out of Xcode:
 
     ```bash
     $ brew install caskroom/cask/brew-cask
     $ brew cask install cuda java
-    $ brew install clang-omp swig bazel cmake libusb maven nasm yasm xz
+    $ brew install clang-omp swig bazel cmake libusb maven nasm yasm xz pkg-config
     ```
 
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
