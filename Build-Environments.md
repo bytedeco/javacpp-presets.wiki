@@ -157,12 +157,13 @@ Visual Studio Community 2013 is the first free version to have been decently bun
 2. Under an "MSYS2 Shell", run:
 
     ```bash
-    $ pacman -S base-devel p7zip nasm pkg-config mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git
+    $ pacman -S base-devel git unzip zip nasm yasm pkg-config mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git
     ```
 
 3. From the "Visual Studio Tools" found inside the Start menu, open:
     - "VS2013 x86 Native Tools Command Prompt" and run `c:\msys64\mingw32_shell.bat` inside
     - "VS2013 x64 Native Tools Command Prompt" and run `c:\msys64\mingw64_shell.bat` inside
+    - Making sure the `set MSYS2_PATH_TYPE=inherit` line is *not* commented out in either of those batch files.
 
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
