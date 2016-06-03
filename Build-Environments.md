@@ -7,12 +7,13 @@ Prerequisites for all platforms
 -------------------------------
 The build process for the modules of `javacpp-presets` usually depends on the same version of the `javacpp` module. To insure that you have the latest matching version of both, please execute the following before starting the build in the `javacpp-presets` directory:
 ```bash
-$ git clone https://github.com/bytedeco/javacpp.git
-$ git clone https://github.com/bytedeco/javacpp-presets.git
+$ git clone https://github.com/bytedeco/javacpp.git --branch <tag>
+$ git clone https://github.com/bytedeco/javacpp-presets.git --branch <tag>
 $ cd javacpp
 $ mvn clean install
 ```
-
+For the latest tag please check
+https://github.com/bytedeco/javacpp-presets/tags
 
 Android (ARM and x86)
 ---------------------
