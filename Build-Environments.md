@@ -165,7 +165,9 @@ Visual Studio Community 2013 is the first free version to have been decently bun
     - "VS2013 x64 Native Tools Command Prompt" and run `c:\msys64\mingw64_shell.bat` inside
     - Making sure the `set MSYS2_PATH_TYPE=inherit` line is *not* commented out in either of those batch files.
 
-After which the following commands can be used to start the build inside the `javacpp-presets` directory:
+4. Run the "Prerequisites for all platforms" tasks inside the shell
+
+Afterwards the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
 $ bash cppbuild.sh -platform windows-xxx install
 $ mvn clean install -Djavacpp.platform=windows-xxx
