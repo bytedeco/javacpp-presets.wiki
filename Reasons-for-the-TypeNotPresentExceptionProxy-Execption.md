@@ -1,4 +1,4 @@
-This guide was written for javacpp 1.2 and shows of some reasons for the TypeNotPresentExceptionProxy exception while building a preset. 
+This guide was written for javacpp 1.2 to show some reasons for the TypeNotPresentExceptionProxy exception while building a preset. 
 
 ### 1. Dependent builds
 If you for example want to build the MXNet Library, you might have written something like this:
@@ -15,7 +15,9 @@ git checkout tags/1.2
 mvn clean install -Djavacpp.platform=linux-x86_64 -Djavacpp.platform.dependency=false --projects .,mxnet
 ```
 
-Windows user should remove the "-Djavacpp.platform.dependency=false" part. Looks good on the first sight but at the end you get an exception:
+Windows user should remove the "-Djavacpp.platform.dependency=false" part. 
+
+Looks good on the first sight but at the end you get an exception:
 ```
 [ERROR] Failed to execute goal org.bytedeco:javacpp:1.2:build (javacpp.parser) on project mxnet: Execution javacpp.parser of goal org.bytedeco:javacpp:1.2:build failed: sun.reflect.annotation.TypeNotPresentExceptionProxy -> [Help 1]
 ```
