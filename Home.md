@@ -1,3 +1,6 @@
  * [[Build Environments]]
  * [[Building On Windows]]
  * [[Create New Presets]]
+ * [[Debugging UnsatisfiedLinkError on Windows]]
+ * [[Reasons for the TypeNotPresentExceptionProxy Execption]]
+ * [[The UnsatisfiedLinkError X File (a real experience)]]
