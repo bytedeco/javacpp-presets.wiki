@@ -1,7 +1,7 @@
 This guide was written for javacpp 1.2 to show some reasons for the TypeNotPresentExceptionProxy exception while building a preset. 
 
 ### 1. Dependent builds
-If you for example want to build the MXNet Library, you might have written something like this:
+If you want to build the MXNet Library, you might have written something like this:
 
 ```
 git clone https://github.com/bytedeco/javacpp.git
