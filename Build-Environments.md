@@ -62,7 +62,7 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install epel-release
-    $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch make cmake perl nasm yasm atlas-devel openblas-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
+    $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch make cmake3 perl nasm yasm freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
     ```
 
@@ -139,7 +139,7 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
     ```bash
     $ brew install caskroom/cask/brew-cask
     $ brew cask install cuda java
-    $ brew install clang-omp swig bazel cmake libusb maven nasm yasm xz pkg-config
+    $ brew install gcc5 swig bazel cmake libusb maven nasm yasm xz pkg-config
     ```
 
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
