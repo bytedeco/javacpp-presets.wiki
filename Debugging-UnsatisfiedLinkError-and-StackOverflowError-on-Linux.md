@@ -74,3 +74,12 @@ $ ldd -v libjniavcodec.so
 	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fc31204d000)
 	/lib64/ld-linux-x86-64.so.2 (0x00007fc315475000)
 ```
+
+Also see:
+http://www.oracle.com/technetwork/java/javase/crashes-137240.html#gbyzz
+
+> 4.1.3 Crash due to Stack Overflow
+> 
+> A stack overflow in Java language code will normally result in the offending thread throwing java.lang.StackOverflowError. On the other hand, C and C++ write past the end of the stack and provoke a stack overflow. This is a fatal error which causes the process to terminate.
+> 
+> In the HotSpot implementation, Java methods share stack frames with C/C++ native code, namely user native code and the virtual machine itself. Java methods generate code that checks that stack space is available a fixed distance towards the end of the stack so that the native code can be called without exceeding the stack space. This distance towards the end of the stack is called “Shadow Pages.” The size of the shadow pages is between 3 and 20 pages, depending on the platform. This distance is tunable, so that applications with native code needing more than the default distance can increase the shadow page size. The option to increase shadow pages is -XX:StackShadowPages= n, where n is greater than the default stack shadow pages for the platform.
