@@ -26,7 +26,7 @@ at org.bytedeco.javacpp.Loader.load(Loader.java:409)
 at org.bytedeco.javacpp.avformat.<clinit>(avformat.java:14)
 ```
 
-## java.lang.StackOverflow
+## java.lang.StackOverflowError
 Check if the Error is still thrown when using `java -jar {file} -Xss512k` to increase the stack size.
 
 ## java.lang.UnsatisfiedLinkError
