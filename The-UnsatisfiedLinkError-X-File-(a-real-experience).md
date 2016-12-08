@@ -26,4 +26,6 @@ ReLinker.log(logger).recursively().loadLibrary(context, "opencv_imgproc");
 
 In our case, we load each JavaCV library we import statically in our project, both `jniopencv_*` and `opencv_*`. Notice that we're removing the `lib` prefix and the `.so` sufix from the library file name.
 
+Be careful, order of loaded libraries is important and have to respect dependencies. We can find the proper order by setting the `org.bytedeco.javacpp.logger.debug` system property to `true` and looking at the result in the log.
+
 And... *voilà*! no more crashes in our lovely Galaxy S5. 
