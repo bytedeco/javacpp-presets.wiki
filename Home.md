@@ -1,6 +1,7 @@
  * [[Build Environments]]
- * [[Building On Windows]]
+ * [[Building on Windows]]
  * [[Create New Presets]]
+ * [[Debugging UnsatisfiedLinkError and StackOverflowError on Linux]]
  * [[Debugging UnsatisfiedLinkError on Windows]]
  * [[Issues with Build Tools]]
  * [[Reasons for the TypeNotPresentExceptionProxy Execption]]

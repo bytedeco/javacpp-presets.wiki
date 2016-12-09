@@ -62,14 +62,14 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install epel-release
-    $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch make cmake3 perl nasm yasm freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
+    $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch make cmake3 perl nasm yasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
     ```
 
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
 $ bash cppbuild.sh -platform linux-xxx install
-$ mvn clean install -Djavacpp.platform=linux-xxx -Djavacpp.platform.dependency=false
+$ mvn clean install -Djavacpp.platform=linux-xxx
 ```
 where `linux-xxx` is either `linux-x86` or `linux-x86_64`.
 
@@ -109,16 +109,15 @@ With the build environment setup, now its on to building JavaCV. Not all compone
 Now all the dependencies are setup, the build can be started (assuming you've done a git clone of javacv, javacpp and javacpp-presets all to the same folder)
 
     $ cd javacpp
-    $ mvn install -Djavacpp.platform=linux-armhf -Djavacpp.platform.compiler=arm-linux-gnueabihf-g++ -Dplatform=linux-armhf -Dplatform.compiler=arm-linux-gnueabihf-g++
+    $ mvn install
     $ cd ..
     $ cd javacpp-presets
-    $ ./cppbuild.sh -platform linux-armhf install opencv ffmpeg flandmark artoolkitplus libfreenect libdc1394
-    $ mvn install --projects .,opencv,ffmpeg,flycapture,flandmark,artoolkitplus,libfreenect,libdc1394 -Djavacpp.platform=linux-armhf -Djavacpp.platform.compiler=arm-linux-gnueabihf-g++ -Dplatform=linux-armhf -Dplatform.compiler=arm-linux-gnueabihf-g++
-    $ cd ..
-    $ cd javacv
-    $ mvn install -Pffmpeg -Djavacpp.platform=linux-armhf -Djavacpp.platform.compiler=arm-linux-gnueabihf-g++ -Dplatform=linux-armhf -Dplatform.compiler=arm-linux-gnueabihf-g++ -Dmaven.test.skip=true
+    $ ./cppbuild.sh -platform linux-armhf install
+    $ mvn install -Djavacpp.platform=linux-armhf -Djavacpp.platform.compiler=arm-linux-gnueabihf-g++
+    $ cd platform
+    $ mvn install -Djavacpp.platform=linux-armhf
 
-Hopefully that all runs OK, and then in ./javacv/target/javacv-bin.zip you should find there are platform specific (opencv-linux-armhf.jar, ffmpeg-linux-armhf.jar, etc) files built. 
+Hopefully that all runs OK, and then in ./javacpp-presets/platform/target/ you should find there are platform specific (opencv-linux-armhf.jar, ffmpeg-linux-armhf.jar, etc) files built.
 
 If you want to try alternative flags, you need to modify in javacpp, ./src/main/resources/org/bytedeco/javacpp/properties/linux-armhf.properties and then in javacpp-presets any project cppbuild.sh file where you want to update too (e.g. ./opencv/cppbuild.sh linux-armhf section). For newer Pis on arm7 it does look like there are potential performance gains in armv7 and neon flags, and using a newer compiler rather than the bcm2708 build used here may further improve things (some earlier builds specific for armv7 did look faster). Also if you are using onboard picam devices, make sure you load the module with "modprobe bcm2835-v4l2 max_video_width=2592 max_video_height=1944" - this way if you test just using OpenCV or FFMPEG grabber you should get at least 30fps as a start point. The more computation you then do on each frame, the more this will drop.
 
