@@ -47,7 +47,8 @@ Here is the neat trick:
     try {
         Loader.load(<module>.class);
     } catch (UnsatisfiedLinkError e) {
-        new ProcessBuilder("c:/path/to/depends.exe", Loader.getTempDir() + "/jni<module>.dll").start().waitFor();
+        String path = Loader.cacheResource(<module>.class, "windows-x86_64/jni<module>.dll").getPath();
+        new ProcessBuilder("c:/path/to/depends.exe", path).start().waitFor();
     }
     ```
 
