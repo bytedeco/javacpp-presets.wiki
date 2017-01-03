@@ -29,3 +29,27 @@ In our case, we load each JavaCV library we import statically in our project, bo
 Be careful, order of loaded libraries is important and have to respect dependencies. We can find the proper order by setting the `org.bytedeco.javacpp.logger.debug` system property to `true` and looking at the result in the log.
 
 And... *voilà*! no more crashes in our lovely Galaxy S5. 
+
+***
+
+One other situation where `java.lang.UnsatisfiedLinkError` based crashes were happening on some Android devices happens when they come with a (normally older) version of some OpenCV libraries installed. This causes the problem when the version on the OS is not the same as the ones shipped with the app using JavaCV. We observed that some Samsung Galaxy devices, on some Android versions (4.4.2, 5.0.1), have a version of `opencv_core` and `opencv_imgproc` installed.
+
+The normal loading process used by the JavaCV presets (`Loader.load()`)will load the libraries installed with the OS instead of the ones shipped with the app, but will load the libraries shipped with the app that are not available on the OS - most notably `jniopencv_core`, generating `java.lang.UnsatisfiedLinkError` errors.
+
+One workaround we found was to manually pre load the two libraries present on the OS, making sure that the version shipped with the app is used. That was accomplished using the following snipped, on the static initialisation of the class that uses JavaCV (it just needs to be run once):
+
+```
+URL[] emptyUrls = new URL[0];
+Loader.loadLibrary(emptyUrls, "opencv_core");
+Loader.loadLibrary(emptyUrls, "opencv_imgproc");
+```
+
+The empty array of URLs forces the loading process to use `System.loadLibrary()` instead of `System.load()` with a specific path, thus loading the library shipped with the app.
+
+One other way of doing this, less dependent on the JavaCPP loading mechanism, but, because of that, not integrated with it, is directly preloading the libraries with `System.loadLibrary()`:
+
+```
+System.loadLibrary("opencv_core");
+System.loadLibrary("opencv_imgproc");
+System.loadLibrary("jniopencv_core");
+```
