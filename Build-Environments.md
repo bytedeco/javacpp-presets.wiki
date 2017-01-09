@@ -62,7 +62,7 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install epel-release
-    $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch make cmake3 perl nasm yasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
+    $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch make cmake3 perl nasm yasm alsa-lib-devel freeglut-devel glfw-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
     ```
 
