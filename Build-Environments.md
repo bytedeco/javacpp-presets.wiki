@@ -161,9 +161,9 @@ Visual Studio Community 2013 is the first free version to have been decently bun
     ```
 
 3. From the "Visual Studio Tools" found inside the Start menu, open:
-    - "VS2013 x86 Native Tools Command Prompt" and run `c:\msys64\mingw32_shell.bat` inside
-    - "VS2013 x64 Native Tools Command Prompt" and run `c:\msys64\mingw64_shell.bat` inside
-    - Making sure the `set MSYS2_PATH_TYPE=inherit` line is *not* commented out in either of those batch files.
+    - "VS2013 x86 Native Tools Command Prompt" and run `c:\msys64\mingw32.exe` inside
+    - "VS2013 x64 Native Tools Command Prompt" and run `c:\msys64\mingw64.exe` inside
+    - Making sure the `set MSYS2_PATH_TYPE=inherit` line is *not* commented out in mingw64.ini or mingw32.ini.
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell
 
