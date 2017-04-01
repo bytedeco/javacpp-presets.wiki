@@ -20,9 +20,9 @@ Android (ARM and x86)
 To produce native libraries for Android, we basically only need to install the JDK and the NDK, which is available for Linux, Mac OS X, and Windows. However, the build scripts of some libraries only run correctly under Linux, so we recommend using a recent distribution of Linux (such as Fedora or Ubuntu) as build environment for Android.
 
 ### Preparations
-1. Download the latest version of the [NDK](https://developer.android.com/ndk/downloads/), which is r10e at the time of this writing and contains important fixes for OpenMP, among other things
-2. Install the NDK under `~/Android/android-ndk`, where the build scripts will look for it by default
-3. Finally, make sure to have installed at least OpenJDK and Maven as per the instructions of your distribution
+1. Download the latest version of the [NDK](https://developer.android.com/ndk/downloads/), which is r10e at the time of this writing and contains important fixes for OpenMP, among other things. The OpenBLAS preset requires a FORTRAN compiler to build the LAPACK library. Download the [gcc-arm-linux-x86_64.tar.bz2](https://github.com/buffer51/android-gfortran/releases/download/r13b/gcc-arm-linux-x86_64.tar.bz2) and [gcc-x86-linux-x86_64.tar.bz2](https://github.com/buffer51/android-gfortran/releases/download/r13b/gcc-x86-linux-x86_64.tar.bz2) toolchains with FORTRAN compiler and follow the instructions from https://github.com/buffer51/android-gfortran to deploy the toolchains into the NDK folder.
+2. Install the NDK under `~/Android/android-ndk`, where the build scripts will look for it by default.
+3. Finally, make sure to have installed at least OpenJDK and Maven as per the instructions of your distribution.
 
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
