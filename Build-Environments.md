@@ -14,6 +14,7 @@ $ mvn clean install
 ```
 For the latest tag please check
 https://github.com/bytedeco/javacpp-presets/tags
+or use "master".
 
 Android (ARM and x86)
 ---------------------
@@ -23,6 +24,7 @@ To produce native libraries for Android, we basically only need to install the J
 1. Download the latest version of the [NDK](https://developer.android.com/ndk/downloads/), which is r10e at the time of this writing and contains important fixes for OpenMP, among other things. The OpenBLAS preset requires a FORTRAN compiler to build the LAPACK library. Download the [gcc-arm-linux-x86_64.tar.bz2](https://github.com/buffer51/android-gfortran/releases/download/r13b/gcc-arm-linux-x86_64.tar.bz2) and [gcc-x86-linux-x86_64.tar.bz2](https://github.com/buffer51/android-gfortran/releases/download/r13b/gcc-x86-linux-x86_64.tar.bz2) toolchains with FORTRAN compiler and follow the instructions from https://github.com/buffer51/android-gfortran to deploy the toolchains into the NDK folder.
 2. Install the NDK under `~/Android/android-ndk`, where the build scripts will look for it by default.
 3. Finally, make sure to have installed at least OpenJDK and Maven as per the instructions of your distribution.
+4. Run the "Prerequisites for all platforms" tasks inside the shell.
 
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
@@ -65,6 +67,8 @@ To produce native libraries that can run on the largest possible number of Linux
     $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch make cmake3 perl nasm yasm alsa-lib-devel freeglut-devel glfw-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
     ```
+
+5. Run the "Prerequisites for all platforms" tasks inside the shell.
 
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
@@ -141,6 +145,8 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
     $ brew install gcc5 swig bazel cmake libusb maven nasm yasm xz pkg-config
     ```
 
+4. Run the "Prerequisites for all platforms" tasks inside the shell.
+
 After which the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
 $ bash cppbuild.sh install
@@ -150,22 +156,22 @@ $ mvn clean install
 
 Windows (x86 and x86_64)
 ------------------------
-Visual Studio Community 2013 is the first free version to have been decently bundled with support for C++11, OpenMP, the Windows SDK, and everything else from Microsoft, so we recommend installing that version of Visual Studio, which consequently requires Windows 7. Still, to run the bash scripts and compile some things that the Microsoft C/C++ Compiler does not support, we need to install manually a few other things.
+Visual Studio Community 2013 is the first free version to have been decently bundled with support for C++11, OpenMP, the Windows SDK, and everything else from Microsoft, but we recommend installing version 2015 of Visual Studio since it is needed by some libraries, which consequently requires Windows 7. Still, to run the bash scripts and compile some things that the Microsoft C/C++ Compiler does not support, we need to install manually a few other things.
 
 ### Preparations
-1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Maven](https://maven.apache.org/download.cgi), [MSYS2](https://msys2.github.io/), [Visual Studio Community 2013](https://www.visualstudio.com/en-us/news/vs2013-community-vs.aspx), and [CUDA](https://developer.nvidia.com/cuda-downloads)
+1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Maven](https://maven.apache.org/download.cgi), [MSYS2](https://msys2.github.io/), [Visual Studio Community 2015](https://www.visualstudio.com/downloads/), and [CUDA](https://developer.nvidia.com/cuda-downloads).
 2. Under an "MSYS2 Shell", run:
 
     ```bash
     $ pacman -S base-devel tar patch make git unzip zip nasm yasm pkg-config mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git
     ```
 
-3. From the "Visual Studio Tools" found inside the Start menu, open:
-    - "VS2013 x86 Native Tools Command Prompt" and run `c:\msys64\mingw32.exe` inside
-    - "VS2013 x64 Native Tools Command Prompt" and run `c:\msys64\mingw64.exe` inside
-    - Making sure the `set MSYS2_PATH_TYPE=inherit` line is *not* commented out in mingw64.ini or mingw32.ini.
+3. From the "Visual Studio 2015" folder found inside the Start menu, open:
+    - "VS2015 x86 Native Tools Command Prompt" and run `c:\msys64\mingw32.exe` inside
+    - "VS2015 x64 Native Tools Command Prompt" and run `c:\msys64\mingw64.exe` inside
+    - Making sure the `MSYS2_PATH_TYPE=inherit` line is *not* commented out in `mingw64.ini` or `mingw32.ini`.
 
-4. Run the "Prerequisites for all platforms" tasks inside the shell
+4. Run the "Prerequisites for all platforms" tasks inside the shell.
 
 Afterwards the following commands can be used to start the build inside the `javacpp-presets` directory:
 ```bash
