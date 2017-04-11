@@ -159,7 +159,7 @@ Windows (x86 and x86_64)
 Visual Studio Community 2013 is the first free version to have been decently bundled with support for C++11, OpenMP, the Windows SDK, and everything else from Microsoft, but we recommend installing version 2015 of Visual Studio since it is needed by some libraries, which consequently requires Windows 7. Still, to run the bash scripts and compile some things that the Microsoft C/C++ Compiler does not support, we need to install manually a few other things.
 
 ### Preparations
-1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Maven](https://maven.apache.org/download.cgi), [MSYS2](https://msys2.github.io/), [Visual Studio Community 2015](https://www.visualstudio.com/downloads/), and [CUDA](https://developer.nvidia.com/cuda-downloads).
+1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Maven](https://maven.apache.org/download.cgi), [MSYS2](https://msys2.github.io/), [Visual Studio Community 2015](https://www.visualstudio.com/downloads/), [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk), and [CUDA](https://developer.nvidia.com/cuda-downloads).
 2. Under an "MSYS2 Shell", run:
 
     ```bash
