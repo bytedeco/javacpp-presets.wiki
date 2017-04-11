@@ -89,7 +89,7 @@ Don't forget the period in the beginning of the projects list!
 
 
 
-## Installation Recipe for Visual Studiuo 2015
+## Installation Recipe for Visual Studiuo 2015 and Windows 10
 
 • Download and install msys2-x86_64-20161025 to C:\msys64  
 `http://msys2.github.io/`
@@ -141,4 +141,20 @@ git clone https://github.com/bytedeco/javacpp.git
 git clone https://github.com/bytedeco/javacpp-presets.git  
 cd javacpp  
 mvn clean install
+```
+
+• At the end of the process the javacpp library has been installed into your local maven repository  
+`C:\Users\%USERNAME%\.m2\repository\org\bytedeco\javacpp\`
+
+• Now you can build the javacpp-preset default project  
+```
+cd ..
+cd javacpp-presets
+mvn clean install -Djavacpp.platform=windows-x86_64 --projects .
+```
+
+• ... and afterwards any other preset you like (e.g openblas)
+```
+bash cppbuild.sh -platform windows-x86_64 install openblas  
+mvn install -Djavacpp.platform=windows-x86_64 --projects openblas
 ```
