@@ -86,3 +86,59 @@ If everything went well during the previous step, build the Java part as follows
 Don't forget the period in the beginning of the projects list!
 
 ### Happy building!
+
+
+
+## Installation Recipe for Visual Studiuo 2015
+
+• Download and install msys2-x86_64-20161025 to C:\msys64  
+`http://msys2.github.io/`
+
+• Start msys2 console and run:  
+`pacman -Sy pacman`
+
+• close msys2 and start again to run:  
+`pacman -Syu`
+
+• close msys2 and start again to run:  
+`pacman -Su`
+
+• Next install some necessary packages (press Enter afterwards to accept the installation of all modules):  
+`pacman -S base-devel tar patch make git unzip zip nasm yasm pkg-config`
+
+• Now we can install mingw  
+`pacman -S mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git`
+
+• Inside the C:\msys64 edit the new files mingw32.ini and mingw64.ini. Remove the # at line 4 resulting in:  
+`MSYS2_PATH_TYPE=inherit`
+
+• Install Visual Studio 2015 Community Edition and the Windows 10 SDK  
+```
+https://www.visualstudio.com/downloads/  
+https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk
+```
+
+• Start the command line tool "VS2015 x64 Native Tools Command Prompt" inside the directory:  
+`C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2015\Visual Studio Tools\Windows Desktop Command Prompts`
+
+• Navigate to the C:\msys64 directory and run mingw64.exe  
+
+• Check the path (look for /c/Program Files (x86)/Microsoft Visual Studio 14.0/Common7/Tools)  
+`echo $PATH`
+
+• Check the Visual Studio environment variables (should be 14.0)  
+`echo $VisualStudioVersion`
+
+• Check the include path (look for the include of the ucrt directory e.g. C:\Program Files (x86)\Windows Kits\10\include\10.0.15063.0\ucrt and the general includes C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\INCLUDE)  
+`echo $INCLUDE`
+
+• Navigate to a directory where you would like to build the libs. e.g.
+`cd /c/Lang/Java/javacpp/`
+
+• There run  
+```
+git clone https://github.com/bytedeco/javacpp.git 
+git clone https://github.com/bytedeco/javacpp-presets.git  
+cd javacpp  
+mvn clean install
+```
