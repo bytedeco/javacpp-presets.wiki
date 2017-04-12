@@ -156,5 +156,5 @@ mvn clean install -Djavacpp.platform=windows-x86_64 --projects .
 • ... and afterwards any other preset you like (e.g openblas)
 ```
 bash cppbuild.sh -platform windows-x86_64 install openblas  
-mvn install -Djavacpp.platform=windows-x86_64 --projects openblas
+mvn install -Djavacpp.platform=windows-x86_64 -Djavacpp.cppbuild.skip=true --projects openblas
 ```
