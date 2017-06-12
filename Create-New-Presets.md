@@ -117,7 +117,7 @@ Most of the `pom.xml` file is boilerplate that we cannot abstract away with Mave
 
   <groupId>org.bytedeco.javacpp-presets</groupId>
   <artifactId>zlib</artifactId>
-  <version>1.2.8-${project.parent.version}</version>
+  <version>1.2.11-${project.parent.version}</version>
   <packaging>jar</packaging>
   <name>JavaCPP Presets for zlib</name>
 
