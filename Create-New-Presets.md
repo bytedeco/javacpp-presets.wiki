@@ -48,7 +48,7 @@ if [[ $PLATFORM == windows* ]]; then
     unzip ../zlib$ZLIB_VERSION-dll.zip -d zlib$ZLIB_VERSION-dll
     cd zlib$ZLIB_VERSION-dll
 else
-    ZLIB_VERSION=1.2.8
+    ZLIB_VERSION=1.2.11
     download http://zlib.net/zlib-$ZLIB_VERSION.tar.gz zlib-$ZLIB_VERSION.tar.gz
     mkdir -p $PLATFORM
     cd $PLATFORM
