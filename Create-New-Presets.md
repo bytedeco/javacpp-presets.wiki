@@ -179,7 +179,7 @@ public class zlib implements InfoMapper {
                .put(new Info("Z_ARG").cppText("#define Z_ARG(args) args"))
                .put(new Info("Byte", "Bytef", "charf").cast().valueTypes("byte").pointerTypes("BytePointer"))
                .put(new Info("uInt", "uIntf").cast().valueTypes("int").pointerTypes("IntPointer"))
-               .put(new Info("uLong", "uLongf", "z_crc_t", "z_off_t").cast().valueTypes("long").pointerTypes("CLongPointer"))
+               .put(new Info("uLong", "uLongf", "z_crc_t", "z_off_t", "z_size_t").cast().valueTypes("long").pointerTypes("CLongPointer"))
                .put(new Info("z_off64_t").cast().valueTypes("long").pointerTypes("LongPointer"))
                .put(new Info("voidp", "voidpc", "voidpf").valueTypes("Pointer"))
                .put(new Info("gzFile_s").pointerTypes("gzFile"))
