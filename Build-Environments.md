@@ -64,7 +64,7 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install epel-release
-    $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch automake make cmake3 libtool perl nasm yasm alsa-lib-devel freeglut-devel glfw-devel gtk2-devel libusb-devel libusb1-devel zlib-devel
+    $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch automake make cmake3 libtool perl nasm yasm alsa-lib-devel freeglut-devel glfw-devel gtk2-devel libusb-devel libusb1-devel zlib-devel SDL-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
     ```
 
@@ -142,7 +142,7 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
     ```bash
     $ brew install caskroom/cask/brew-cask
     $ brew cask install cuda java
-    $ brew install gcc5 swig automake bazel cmake libtool libusb maven nasm yasm xz pkg-config
+    $ brew install gcc5 swig automake bazel cmake libtool libusb maven nasm yasm xz pkg-config sdl
     ```
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell.
