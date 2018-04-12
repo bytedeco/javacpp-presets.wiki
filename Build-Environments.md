@@ -21,7 +21,7 @@ Android (ARM and x86)
 To produce native libraries for Android, we basically only need to install the JDK and the NDK, which is available for Linux, Mac OS X, and Windows. However, the build scripts of some libraries only run correctly under Linux, so we recommend using a recent distribution of Linux (such as Fedora or Ubuntu) as build environment for Android.
 
 ### Preparations
-1. Download the latest version of the [NDK](https://developer.android.com/ndk/downloads/), which is r10e at the time of this writing and contains important fixes for OpenMP, among other things. The OpenBLAS preset requires a FORTRAN compiler to build the LAPACK library. Download the [gcc-arm-linux-x86_64.tar.bz2](https://github.com/buffer51/android-gfortran/releases/download/r13b/gcc-arm-linux-x86_64.tar.bz2) and [gcc-x86-linux-x86_64.tar.bz2](https://github.com/buffer51/android-gfortran/releases/download/r13b/gcc-x86-linux-x86_64.tar.bz2) toolchains with FORTRAN compiler and follow the instructions from https://github.com/buffer51/android-gfortran to deploy the toolchains into the NDK folder.
+1. Download the latest supported version of the [NDK](https://developer.android.com/ndk/downloads/), which is r15c at the time of this writing and contains important fixes for OpenMP, among other things. The OpenBLAS preset requires a FORTRAN compiler to build the LAPACK library. Download the [gcc-arm-linux-x86_64.tar.bz2](https://github.com/buffer51/android-gfortran/releases/download/r13b/gcc-arm-linux-x86_64.tar.bz2) and [gcc-x86-linux-x86_64.tar.bz2](https://github.com/buffer51/android-gfortran/releases/download/r13b/gcc-x86-linux-x86_64.tar.bz2) toolchains with FORTRAN compiler and follow the instructions from https://github.com/buffer51/android-gfortran to deploy the toolchains into the NDK folder.
 2. Install the NDK under `~/Android/android-ndk`, where the build scripts will look for it by default.
 3. Finally, make sure to have installed at least OpenJDK and Maven as per the instructions of your distribution.
 4. Run the "Prerequisites for all platforms" tasks inside the shell.
@@ -64,7 +64,7 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install epel-release
-    $ yum install clang gcc-c++ gcc-gfortran java-devel maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch automake make cmake3 libtool perl nasm yasm alsa-lib-devel freeglut-devel glfw-devel gtk2-devel libusb-devel libusb1-devel zlib-devel SDL-devel
+    $ yum install clang gcc-c++ gcc-gfortran java-devel ant maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch automake make cmake3 libtool perl nasm yasm alsa-lib-devel freeglut-devel glfw-devel gtk2-devel libusb-devel libusb1-devel zlib-devel SDL-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
     ```
 
@@ -101,7 +101,7 @@ You can compile directly on the device as well, for the Pi series this can be ve
 Basic steps required here are:
 ```bash
 $ sudo apt-get update
-$ sudo apt-get install clang maven python swig git file wget unzip tar bzip2 gzip patch automake make cmake libtool perl nasm yasm gfortran
+$ sudo apt-get install clang ant maven python swig git file wget unzip tar bzip2 gzip patch automake make cmake libtool perl nasm yasm gfortran
 $ git clone https://github.com/bytedeco/javacpp-presets.git
 $ cd javacpp-presets
 $ mvn install -Djavacpp.platform=linux-armhf -Dmaven.javadoc.skip=true
@@ -128,7 +128,7 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
     ```bash
     $ brew install caskroom/cask/brew-cask
     $ brew cask install cuda java
-    $ brew install gcc5 swig automake bazel cmake libtool libusb maven nasm yasm xz pkg-config sdl
+    $ brew install gcc swig automake bazel cmake libtool libusb ant maven nasm yasm xz pkg-config sdl
     ```
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell.
@@ -145,7 +145,7 @@ Windows (x86 and x86_64)
 Visual Studio Community 2013 is the first free version to have been decently bundled with support for C++11, OpenMP, the Windows SDK, and everything else from Microsoft, but we recommend installing version 2015 of Visual Studio since it is needed by some libraries, which consequently requires Windows 7. Still, to run the bash scripts and compile some things that the Microsoft C/C++ Compiler does not support, we need to install manually a few other things.
 
 ### Preparations
-1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Maven](https://maven.apache.org/download.cgi), [MSYS2](https://msys2.github.io/), [Visual Studio Community 2015](https://www.visualstudio.com/downloads/), [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk), and [CUDA](https://developer.nvidia.com/cuda-downloads).
+1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Ant](https://ant.apache.org/bindownload.cgi), [Maven](https://maven.apache.org/download.cgi), [MSYS2](https://msys2.github.io/), [Python 2.7](https://www.python.org/downloads/release/python-2713/), [Visual Studio Community 2015](https://www.visualstudio.com/downloads/), [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk), and [CUDA](https://developer.nvidia.com/cuda-downloads).
 2. Under an "MSYS2 Shell", run:
 
     ```bash
