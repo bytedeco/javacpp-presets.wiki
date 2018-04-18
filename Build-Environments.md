@@ -12,9 +12,8 @@ $ git clone https://github.com/bytedeco/javacpp-presets.git --branch <tag>
 $ cd javacpp
 $ mvn clean install
 ```
-For the latest tag please check
-https://github.com/bytedeco/javacpp-presets/tags
-or use "master".
+For the latest tag please check https://github.com/bytedeco/javacpp-presets/tags or use "master".
+
 
 Android (ARM and x86)
 ---------------------
@@ -64,7 +63,7 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install epel-release
-    $ yum install clang gcc-c++ gcc-gfortran java-devel ant maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch automake make cmake3 libtool perl nasm yasm alsa-lib-devel freeglut-devel glfw-devel gtk2-devel libusb-devel libusb1-devel zlib-devel SDL-devel
+    $ yum install clang gcc-c++ gcc-gfortran java-devel ant maven python numpy swig git file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool perl nasm yasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel SDL-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
     ```
 
@@ -87,13 +86,13 @@ For an Ubuntu host, the following steps should work - but you may need to tune d
 ```bash
 $ sudo dpkg --add-architecture i386
 $ sudo apt-get update
-$ sudo apt-get -y install libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1
-$ sudo apt-get -y install clang git file  wget unzip tar bzip2 gzip  patch automake libtool perl nasm yasm libasound2-dev freeglut3-dev libglfw3-dev libgtk2.0-dev libusb-dev zlib1g
+$ sudo apt-get install libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1
+$ sudo apt-get install clang ant maven python swig git file wget unzip tar bzip2 gzip patch autoconf-archive automake make cmake libtool perl nasm yasm gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g
 $ git -C ~/ clone https://github.com/raspberrypi/tools
 $ export PATH=$PATH:~/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin
 $ git clone https://github.com/bytedeco/javacpp-presets.git
 $ cd javacpp-presets
-$ mvn install -U -Djavacpp.platform=linux-armhf -Djavacpp.platform.compiler=arm-linux-gnueabihf-g++
+$ mvn install -Djavacpp.platform=linux-armhf -Djavacpp.platform.compiler=arm-linux-gnueabihf-g++
 ```
 ### Native compile
 You can compile directly on the device as well, for the Pi series this can be very time consuming (OpenCV takes approx 2h on a Pi3, ffmpeg around 1h, etc). You'll also need to increase your swap size for packages such as OpenBLAS - which can be detrimental to the SD card.
@@ -101,7 +100,7 @@ You can compile directly on the device as well, for the Pi series this can be ve
 Basic steps required here are:
 ```bash
 $ sudo apt-get update
-$ sudo apt-get install clang ant maven python swig git file wget unzip tar bzip2 gzip patch automake make cmake libtool perl nasm yasm gfortran
+$ sudo apt-get install clang ant maven python swig git file wget unzip tar bzip2 gzip patch autoconf-archive automake make cmake libtool perl nasm yasm gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g
 $ git clone https://github.com/bytedeco/javacpp-presets.git
 $ cd javacpp-presets
 $ mvn install -Djavacpp.platform=linux-armhf -Dmaven.javadoc.skip=true
@@ -128,7 +127,7 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
     ```bash
     $ brew install caskroom/cask/brew-cask
     $ brew cask install cuda java
-    $ brew install gcc swig automake bazel cmake libtool libusb ant maven nasm yasm xz pkg-config sdl
+    $ brew install gcc swig autoconf-archive automake bazel cmake libtool libusb ant maven nasm yasm xz pkg-config sdl
     ```
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell.
@@ -149,7 +148,7 @@ Visual Studio Community 2013 is the first free version to have been decently bun
 2. Under an "MSYS2 Shell", run:
 
     ```bash
-    $ pacman -S base-devel tar patch make git unzip zip nasm yasm pkg-config mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL
+    $ pacman -S base-devel tar patch autoconf autoconf-archive automake libtool make git unzip zip p7zip nasm yasm pkg-config mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL
     ```
 
 3. From the "Visual Studio 2015" folder found inside the Start menu, open:
