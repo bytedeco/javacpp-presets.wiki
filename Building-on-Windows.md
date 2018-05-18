@@ -107,7 +107,15 @@ Don't forget the period in the beginning of the projects list!
 `pacman -S base-devel tar patch make git unzip zip nasm yasm pkg-config`
 
 • Now we can install mingw  
-`pacman -S mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git`
+`pacman -Su mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git`
+
+• As of 2018-05-18 there is a [problem](https://github.com/xianyi/OpenBLAS/issues/1503) with the gcc compiler when building openblas (maybe other libs too). Therefore download and store the following packages [1](http://repo.msys2.org/mingw/x86_64/mingw-w64-x86_64-crt-git-6.0.0.5100.739199f8-1-any.pkg.tar.xz) [2](http://repo.msys2.org/mingw/x86_64/mingw-w64-x86_64-headers-git-6.0.0.5102.2f16a8c7-1-any.pkg.tar.xz) [3](http://repo.msys2.org/mingw/x86_64/mingw-w64-x86_64-tools-git-6.0.0.5079.3b7a42fd-1-any.pkg.tar.xz) in the C:\msys64\var\cache\pacman\pkg\ directory. Afterwards start the msys2 console, move to the directory and install the packages:  
+```
+cd \var\cache\pacman\pkg\
+pacman -U mingw-w64-x86_64-crt-git-6.0.0.5100.739199f8-1-any.pkg.tar.xz
+pacman -U mingw-w64-x86_64-headers-git-6.0.0.5102.2f16a8c7-1-any.pkg.tar.xz
+pacman -U mingw-w64-x86_64-tools-git-6.0.0.5079.3b7a42fd-1-any.pkg.tar.xz
+```
 
 • Inside the C:\msys64 edit the new files mingw32.ini and mingw64.ini. Remove the # at line 4 resulting in:  
 `MSYS2_PATH_TYPE=inherit`
