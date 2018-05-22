@@ -166,3 +166,9 @@ mvn clean install -Djavacpp.platform=windows-x86_64 --projects .
 bash cppbuild.sh -platform windows-x86_64 install openblas  
 mvn install -Djavacpp.platform=windows-x86_64 -Djavacpp.cppbuild.skip=true --projects openblas
 ```
+
+• In case the library needs to be compiled with GPU support use
+```
+bash cppbuild.sh -platform windows-x86_64 -extension gpu install tensorflow
+mvn install -Djavacpp.platform=windows-x86_64 -Djavacpp.platform.extension=gpu -Djavacpp.cppbuild.skip=true --projects tensorflow
+```
