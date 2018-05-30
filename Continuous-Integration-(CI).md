@@ -1,22 +1,32 @@
-Free 
+Free Continuous Integration Servies
 
-|
-|
+| Name        | OS              | Language    | Limitations  |
+| ----------- | --------------- | ----------- | ------------ |
+| CircleCI    | Linux, OSX      | Java, C/C++ |              |
+| shippable   | Linux, OSX, Win | Java, C/C++ |              |
+| codeship    | Linux, OSX      | Java        | max 3h build | 
+| semaphoreci | Linux           | Java, C/C++ |              |
+| Travis CI   | Linux, OSX      | Java, C/C++ |              |
+| AppVeyor    | Linux, OSX, Win | Java, C/C++ | max 2h build |
 
-I was wondering if its 
-
-supports only Linux (free) and MacOS
+**CircleCI**   
+https://circleci.com/docs/2.0/demo-apps/#supported-languages   
+https://circleci.com/docs/2.0/faq/#what-operating-systems-does-circleci-20-support   
 https://circleci.com/pricing/
 
-https://www.shippable.com/pricing.html#windows
-http://docs.shippable.com/getting-started/what-is-supported/
+**Shippable**   
+http://docs.shippable.com/getting-started/what-is-supported/   
+https://www.shippable.com/pricing.html   
 
-https://coveralls.io/pricing
-https://docs.coveralls.io/
-
+**codeship**   
 https://codeship.com/pricing
 
-https://semaphoreci.com/pricing
+**semaphoreci**   
+https://semaphoreci.com/pricing   
 https://semaphoreci.com/docs/supported-stack.html
 
+**Travis CI**  
+https://travis-ci.com/plans
 
+**AppVeyor**  
+https://www.appveyor.com/docs/build-environment/
