@@ -3,7 +3,7 @@ Free Continuous Integration Servies
 | Name        | OS              | Language    | Limitations  |
 | ----------- | --------------- | ----------- | ------------ |
 | CircleCI    | Linux, OSX      | Java, C/C++ |              |
-| shippable   | Linux, OSX, Win | Java, C/C++ |              |
+| shippable   | Linux, OSX, Win | Java, C/C++ | max 2h build |
 | codeship    | Linux, OSX      | Java        | max 3h build | 
 | semaphoreci | Linux           | Java, C/C++ |              |
 | Travis CI   | Linux, OSX      | Java, C/C++ |              |
@@ -16,6 +16,7 @@ https://circleci.com/pricing/
 
 **Shippable**   
 http://docs.shippable.com/getting-started/what-is-supported/   
+http://docs.shippable.com/ci/custom-timeouts/
 https://www.shippable.com/pricing.html   
 
 **codeship**   
