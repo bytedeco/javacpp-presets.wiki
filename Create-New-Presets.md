@@ -41,7 +41,7 @@ if [[ -z "$PLATFORM" ]]; then
 fi
 
 if [[ $PLATFORM == windows* ]]; then
-    ZLIB_VERSION=128
+    ZLIB_VERSION=1211
     download http://zlib.net/zlib$ZLIB_VERSION-dll.zip zlib$ZLIB_VERSION-dll.zip
     mkdir -p $PLATFORM
     cd $PLATFORM
@@ -112,7 +112,7 @@ Most of the `pom.xml` file is boilerplate that we cannot abstract away with Mave
   <parent>
     <groupId>org.bytedeco</groupId>
     <artifactId>javacpp-presets</artifactId>
-    <version>1.3.3-SNAPSHOT</version>
+    <version>1.4.3-SNAPSHOT</version>
   </parent>
 
   <groupId>org.bytedeco.javacpp-presets</groupId>
@@ -190,7 +190,7 @@ public class zlib implements InfoMapper {
 }
 ```
 
-That file also contains information useful to the `Parser` specified via the `Info` configuration objects added to an `InfoMap` container through the `InfoMapper` interface. To understand how to use the annotations and configuration objects, [the API documentation of JavaCPP](http://bytedeco.org/javacpp/apidocs/) should come in handy during this phase.
+That file also contains information useful to the `Parser` specified via the `Info` configuration objects added to an `InfoMap` container through the `InfoMapper` interface. To understand how to use the annotations and configuration objects, please refer to the [Mapping Recipes for C/C++ Libraries](https://github.com/bytedeco/javacpp/wiki/Mapping-Recipes), while [the API documentation of JavaCPP](http://bytedeco.org/javacpp/apidocs/) should also come in handy during this phase.
 
 Now, inside the parent directory of `javacpp-presets`, after adding the module name `zlib` to the modules list in the parent `pom.xml` file, we can try to build the project by calling `mvn clean install --projects .,zlib`. If all goes well, we should see lines among the output of Maven that confirm that the target class and the native wrapping library get created. If you are having trouble getting JavaCPP to parse the header files or to generate proper interfaces for your libraries, please [open a new issue](https://github.com/bytedeco/javacpp/issues) about that so we can fix it.
 
