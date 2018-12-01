@@ -32,15 +32,15 @@ Caused by: java.lang.UnsatisfiedLinkError: /tmp/javacpp3216546462129/libjniFlyCa
 
 Unfortunately, Windows is not as cooperative: [The case of the DLL that refuses to load](https://blogs.msdn.microsoft.com/oldnewthing/20131127-00/?p=2553)
 
-Nevertheless, there is a way to obtain the same kind of information almost as easily on Windows using [Dependency Walker](http://www.dependencywalker.com/) with the following hack.
+Nevertheless, there is a way to obtain the same kind of information almost as easily on Windows using [Dependencies](https://github.com/lucasg/Dependencies).
 
 
-Using Dependency Walker
+Using Dependencies Tool
 -----------------------
 
 Here is the neat trick:
 
-1. Download [Dependency Walker 2.2 for x64](http://www.dependencywalker.com/depends22_x64.zip) and extract it somewhere
+1. Download [Dependencies 1.8 for x64](https://github.com/lucasg/Dependencies/releases/download/v1.8/Dependencies_x64_Release.zip), extract it somewhere, and
 2. Call the following at the beginning of the `main()` method or during initialization somewhere:
 
     ```java
@@ -48,7 +48,7 @@ Here is the neat trick:
         Loader.load(<module>.class);
     } catch (UnsatisfiedLinkError e) {
         String path = Loader.cacheResource(<module>.class, "windows-x86_64/jni<module>.dll").getPath();
-        new ProcessBuilder("c:/path/to/depends.exe", path).start().waitFor();
+        new ProcessBuilder("c:/path/to/DependenciesGui.exe", path).start().waitFor();
     }
     ```
 
@@ -56,4 +56,4 @@ Here is the neat trick:
 
 
 ----
-After which please feel free to [file an issue](https://github.com/bytedeco/javacpp-presets/issues) as appropriate along with the information you obtained from Dependency Walker.
+After which please feel free to [file an issue](https://github.com/bytedeco/javacpp-presets/issues) as appropriate along with the information you obtained from Dependencies.
