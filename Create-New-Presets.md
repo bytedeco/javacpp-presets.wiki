@@ -15,7 +15,8 @@ Please make sure to install all the required software as indicated in their `REA
   2. Inside this new subdirectory, create new project files as described in detail in the following sections: the `cppbuild.sh` file, the `pom.xml` file, and the Java configuration files in the `org.bytedeco.<moduleName>.presets` package, as well as at least one `platform/pom.xml` file.
   3. After confirming that everything is in a working order by running `mvn clean install` inside the `javacpp-presets` directory, add the necessary entries to the `.travis.yml` and `.appveyor.yml` files for the CI servers, send a pull request to have your code added to the main repository, and check [the status of your builds](http://bytedeco.org/builds/) to make sure everything passes.
 
-To make the explanations clearer, the sample content below was actually designed to build and wrap a small, simple, but popular library: [zlib](http://www.zlib.net/). (In fact, it comes bundled with the JDK as part of the [java.util.zip package](http://docs.oracle.com/javase/7/docs/api/java/util/zip/package-summary.html).) To get a quick impression of the whole procedure, please feel free to copy/paste into the appropriate files and try it out that way.
+To make the explanations clearer, the sample content below was actually designed to build and wrap a small, simple, but popular library: [zlib](http://www.zlib.net/). (In fact, it comes bundled with the JDK as part of the [java.util.zip package](http://docs.oracle.com/javase/7/docs/api/java/util/zip/package-summary.html).) To get a quick impression of the whole procedure, please feel free to copy/paste into the appropriate files and try it out that way. There is also a `helloworld` sample project in the `helloworld` branch ready to be built:
+  * https://github.com/bytedeco/javacpp-presets/tree/helloworld/helloworld
 
 
 The `cppbuild.sh` file
@@ -176,13 +177,14 @@ module org.bytedeco.zlib {
   requires transitive org.bytedeco.javacpp;
   exports org.bytedeco.zlib;
   exports org.bytedeco.zlib.global;
+  exports org.bytedeco.zlib.presets;
 }
 ```
 
 
 The Java configuration files
 ----------------------------
-Next, we need to specify such things as the desired names of the target Java interface files, as well as the ones of C/C++ header files and native library files previously built and installed by the `cppbuild.sh` scripts. We place that information in Java source code files inside the `org.bytedeco.<moduleName>.presets` package, by convention, under the `src/main/java/org/bytedeco/<moduleName>/presets` subdirectory. For consistency, we should create one configuration file per native library file. In the case of the `zlib` library, which comes with only one library file, we could be satisfied with the following alone:
+Next, we need to specify such things as the desired names of the target Java interface files and packages, as well as the ones of C/C++ header files and native library files previously built and installed by the `cppbuild.sh` scripts. We place that information in Java source code files inside the `org.bytedeco.<moduleName>.presets` package, by convention, under the `src/main/java/org/bytedeco/<moduleName>/presets` subdirectory. For consistency, we should create one configuration file per native library file. In the case of the `zlib` library, which comes with only one library file, we could be satisfied with the following alone:
 
 ```java
 package org.bytedeco.zlib.presets;
@@ -391,7 +393,7 @@ Finally, we should create at least one `pom.xml` as below that depends on the ar
 
 Now, inside the parent directory of `javacpp-presets`, after adding the module name `zlib` to the module lists in the parent `pom.xml` file, and the corresponding path in the parent `platform/pom.xml` one, we can try to build the project by calling `mvn clean install --projects .,zlib` followed by `mvn clean install -f platform --projects ../zlib/platform -Djavacpp.platform.host`. If all goes well, we should see lines among the output of Maven that confirm that the target class and the native wrapping library get created. If you are having trouble getting JavaCPP to parse the header files or to generate proper interfaces for your libraries, please [open a new issue](https://github.com/bytedeco/javacpp/issues) about that so we can fix it.
 
-When satisfied with the overall result, please send a pull request with your changes! Moreover, since portability is one of Java's main benefits, we should offer binaries for as many platforms as possible, so please consider offering builds for as many platforms as possible, which we can easily [test and debug remotely on AppVeyor and Travis CI](http://bytedeco.org/builds/). Nevertheless, other contributors will hopefully do the same for your library presets on platforms that interest them.
+When satisfied with the overall result, please send a pull request with your changes! Moreover, since portability is one of Java's main benefits, we should offer binaries for as many platforms as possible, so please consider offering builds for platforms other than your own, which we can easily [test and debug remotely on AppVeyor and Travis CI](http://bytedeco.org/builds/). Nevertheless, other contributors will hopefully do the same for your library presets on platforms that interest them.
 
 
 ----
