@@ -138,19 +138,19 @@ $ mvn clean install
 
 Windows (x86 and x86_64)
 ------------------------
-Visual Studio Community 2013 is the first free version to have been bundled with support for C++11, OpenMP, the Windows SDK, and everything else from Microsoft, but we recommend installing version 2015 of Visual Studio since it is needed by some libraries, which consequently requires Windows 7. Still, to run the bash scripts and compile some things that the Microsoft C/C++ Compiler does not support, we need to install manually a few more things.
+Visual Studio Community 2013 is the first free version to have been bundled with support for C++11, OpenMP, the Windows SDK, and everything else from Microsoft, but we recommend installing version 2017 of Visual Studio since it is needed by some libraries, which consequently requires Windows 7. Still, to run the bash scripts and compile some things that the Microsoft C/C++ Compiler does not support, we need to install manually a few more things.
 
 ### Preparations
-1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Ant](https://ant.apache.org/bindownload.cgi), [Maven](https://maven.apache.org/download.cgi), [MSYS2](https://www.msys2.org/), [Python 2.7](https://www.python.org/downloads/release/python-2714/), [Python 3.6](https://www.python.org/downloads/release/python-367/), [Visual Studio Community 2015](https://visualstudio.microsoft.com/downloads/), [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk), and [CUDA](https://developer.nvidia.com/cuda-downloads).
+1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Ant](https://ant.apache.org/bindownload.cgi), [Bazel](https://github.com/bazelbuild/bazel/releases), [CMake](https://cmake.org/download/), [Maven](https://maven.apache.org/download.cgi), [MSYS2](https://www.msys2.org/), [Python 2.7](https://www.python.org/downloads/release/python-2714/), [Python 3.6](https://www.python.org/downloads/release/python-367/), [Visual Studio Community](https://visualstudio.microsoft.com/downloads/), [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk), and [CUDA](https://developer.nvidia.com/cuda-downloads).
 2. Under an "MSYS2 Shell", run:
 
     ```bash
     $ pacman -S base-devel tar patch autoconf autoconf-archive automake libtool make git unzip zip p7zip nasm yasm pkg-config mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL
     ```
 
-3. From the "Visual Studio 2015" folder found inside the Start menu, open:
-    - "VS2015 x86 Native Tools Command Prompt" and run `c:\msys64\mingw32.exe` inside
-    - "VS2015 x64 Native Tools Command Prompt" and run `c:\msys64\mingw64.exe` inside
+3. From the "Visual Studio 2017" folder found inside the Start menu, open:
+    - "x86 Native Tools Command Prompt for VS 2017" and run `c:\msys64\mingw32.exe` inside
+    - "x64 Native Tools Command Prompt for VS 2017" and run `c:\msys64\mingw64.exe` inside
     - Making sure the `MSYS2_PATH_TYPE=inherit` line is *not* commented out in `mingw64.ini` or `mingw32.ini`.
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell.
