@@ -10,7 +10,7 @@ The build process for the modules of `javacpp-presets` usually depends on the sa
 $ git clone https://github.com/bytedeco/javacpp.git --branch <tag>
 $ git clone https://github.com/bytedeco/javacpp-presets.git --branch <tag>
 $ cd javacpp
-$ mvn clean install
+$ mvn clean install -Djavacpp.platform=...
 ```
 For the latest tag please check https://github.com/bytedeco/javacpp-presets/tags or use "master".
 
@@ -62,9 +62,10 @@ To produce native libraries that can run on the largest possible number of Linux
 
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
-    $ yum install epel-release
-    $ yum install ccache clang gcc-c++ gcc-gfortran java-devel ant maven python python36-devel python36-pip swig git file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool perl nasm yasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel zlib-devel SDL-devel libva-devel libxkbcommon-devel fontconfig-devel libffi-devel
+    $ yum install centos-release-scl-rh epel-release
+    $ yum install devtoolset-7 rh-git218 rh-java-common-ant rh-maven35 ccache clang gcc-c++ gcc-gfortran java-1.8.0-openjdk-devel python python36-devel python36-pip swig file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool bison flex perl nasm yasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel curl-devel expat-devel gettext-devel openssl-devel zlib-devel SDL-devel libva-devel libxkbcommon-devel libxkbcommon-x11-devel xcb-util* fontconfig-devel libffi-devel ragel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
+    $ scl enable devtoolset-7 rh-git218 rh-java-common rh-maven35 bash
     ```
 
 5. Run the "Prerequisites for all platforms" tasks inside the shell.
@@ -120,19 +121,20 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
 
     ```bash
     $ xcode-select --install
+    $ sudo installer -pkg /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_*.pkg -target /
     ```
 3. Run the following commands to install CUDA, GCC, and the JDK, among other things that are not part of Xcode:
 
     ```bash
     $ brew cask install cuda java
-    $ brew install ccache gcc swig autoconf-archive automake bazel cmake libtool libusb ant maven nasm yasm xz pkg-config sdl
+    $ brew install ccache gcc swig autoconf-archive automake bazel cmake libomp libtool libusb ant maven nasm yasm xz pkg-config sdl gpg1 bison flex perl ragel
     ```
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell.
 
 After which the following command can be used to start the build inside the `javacpp-presets` directory or one of its subdirectories:
 ```bash
-$ mvn clean install
+$ mvn clean install -Djavacpp.platform=macosx-x86_64
 ```
 
 
@@ -145,7 +147,7 @@ Visual Studio Community 2013 is the first free version to have been bundled with
 2. Under an "MSYS2 Shell", run:
 
     ```bash
-    $ pacman -S base-devel tar patch autoconf autoconf-archive automake libtool make git unzip zip p7zip nasm yasm pkg-config mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL
+    $ pacman -S base-devel tar patch autoconf autoconf-archive automake libtool make git unzip zip p7zip nasm yasm pkg-config gnupg mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL mingw-w64-x86_64-ragel
     ```
 
 3. From the "Visual Studio 2017" folder found inside the Start menu, open:
