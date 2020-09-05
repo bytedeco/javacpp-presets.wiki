@@ -40,7 +40,7 @@ Using Dependencies Tool
 
 Here is the neat trick:
 
-1. Download [Dependencies 1.8 for x64](https://github.com/lucasg/Dependencies/releases/download/v1.8/Dependencies_x64_Release.zip), extract it somewhere, and
+1. Download the latest version of [Dependencies for x64](https://github.com/lucasg/Dependencies#releases), extract it somewhere, and
 2. Call the following at the beginning of the `main()` method or during initialization somewhere:
 
     ```java
