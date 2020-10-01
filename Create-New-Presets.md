@@ -18,6 +18,9 @@ Please make sure to install all the required software as indicated in their `REA
 To make the explanations clearer, the sample content below was actually designed to build and wrap a small, simple, but popular library: [zlib](http://www.zlib.net/). (In fact, it comes bundled with the JDK as part of the [java.util.zip package](http://docs.oracle.com/javase/7/docs/api/java/util/zip/package-summary.html).) To get a quick impression of the whole procedure, please feel free to copy/paste into the appropriate files and try it out that way. There is also a `helloworld` sample project in the `helloworld` branch ready to be built:
   * https://github.com/bytedeco/javacpp-presets/tree/helloworld/helloworld
 
+For convenience, the zlib sample presets below is also available on this branch ready to be built:
+  * https://github.com/bytedeco/javacpp-presets/tree/zlib/zlib
+
 
 The `cppbuild.sh` file
 ----------------------
@@ -120,7 +123,7 @@ Most of the `pom.xml` file is boilerplate that we cannot abstract away with Mave
   <parent>
     <groupId>org.bytedeco</groupId>
     <artifactId>javacpp-presets</artifactId>
-    <version>1.5.3-SNAPSHOT</version>
+    <version>1.5.5-SNAPSHOT</version>
   </parent>
 
   <groupId>org.bytedeco</groupId>
@@ -237,7 +240,7 @@ Finally, we should create at least one `pom.xml` as below that depends on the ar
   <parent>
     <groupId>org.bytedeco</groupId>
     <artifactId>javacpp-presets</artifactId>
-    <version>1.5.3-SNAPSHOT</version>
+    <version>1.5.5-SNAPSHOT</version>
     <relativePath>../../</relativePath>
   </parent>
 
