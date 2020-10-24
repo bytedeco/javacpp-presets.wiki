@@ -396,6 +396,8 @@ Now, inside the parent directory of `javacpp-presets`, after adding the module n
 
 When satisfied with the overall result, please send a pull request with your changes! Moreover, since portability is one of Java's main benefits, we should offer binaries for as many platforms as possible, so please consider offering builds for platforms other than your own, which we can easily [test and debug remotely on AppVeyor and Travis CI](http://bytedeco.org/builds/). Nevertheless, other contributors will hopefully do the same for your library presets on platforms that interest them.
 
+If you are looking for a more "turnkey solution", please refer to these commercial services offered on [xs:code](https://xscode.com/):
+  * https://xscode.com/bytedeco/javacpp-presets
 
 ----
 Thank you very much for your interest in this project, and please feel free to post your questions on [the mailing list](http://groups.google.com/group/javacpp-project) and [open new issues](https://github.com/bytedeco/javacpp-presets/issues) to communicate your suggestions.
