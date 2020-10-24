@@ -63,7 +63,7 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install centos-release-scl-rh epel-release
-    $ yum install devtoolset-7 rh-git218 rh-java-common-ant rh-maven35 ccache clang gcc-c++ gcc-gfortran java-1.8.0-openjdk-devel python python36-devel python36-pip swig file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool bison flex perl nasm yasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel curl-devel expat-devel gettext-devel openssl-devel zlib-devel SDL-devel libva-devel libxkbcommon-devel libxkbcommon-x11-devel xcb-util* fontconfig-devel libffi-devel ragel
+    $ yum install devtoolset-7 rh-git218 rh-java-common-ant rh-maven35 ccache clang gcc-c++ gcc-gfortran java-1.8.0-openjdk-devel python python36-devel python36-pip swig file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool bison flex perl nasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel curl-devel expat-devel gettext-devel openssl-devel zlib-devel SDL-devel libva-devel libxkbcommon-devel libxkbcommon-x11-devel xcb-util* fontconfig-devel libffi-devel ragel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
     $ scl enable devtoolset-7 rh-git218 rh-java-common rh-maven35 bash
     ```
@@ -87,7 +87,7 @@ For an Ubuntu host, the following steps should work - but you may need to tune d
 $ sudo dpkg --add-architecture i386
 $ sudo apt-get update
 $ sudo apt-get install libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1
-$ sudo apt-get install ccache clang ant maven python swig git file wget unzip tar bzip2 gzip patch autoconf-archive automake make cmake libtool perl nasm yasm gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g
+$ sudo apt-get install ccache clang ant maven python swig git file wget unzip tar bzip2 gzip patch autoconf-archive automake make cmake libtool perl nasm gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g
 $ git -C ~/ clone https://github.com/raspberrypi/tools
 $ export PATH=$PATH:~/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin
 $ git clone https://github.com/bytedeco/javacpp-presets.git
@@ -100,7 +100,7 @@ You can compile directly on the device as well, for the Pi series this can be ve
 Basic steps required here are:
 ```bash
 $ sudo apt-get update
-$ sudo apt-get install ccache clang ant maven python swig git file wget unzip tar bzip2 gzip patch autoconf-archive automake make cmake libtool perl nasm yasm gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g
+$ sudo apt-get install ccache clang ant maven python swig git file wget unzip tar bzip2 gzip patch autoconf-archive automake make cmake libtool perl nasm gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g
 $ git clone https://github.com/bytedeco/javacpp-presets.git
 $ cd javacpp-presets
 $ mvn install -Djavacpp.platform=linux-armhf -Dmaven.javadoc.skip=true
@@ -127,7 +127,7 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
 
     ```bash
     $ brew cask install cuda java
-    $ brew install ccache gcc swig autoconf-archive automake bazel cmake libomp libtool libusb ant maven nasm yasm xz pkg-config sdl gpg1 bison flex perl ragel
+    $ brew install ccache gcc swig autoconf-archive automake bazel cmake libomp libtool libusb ant maven nasm xz pkg-config sdl gpg1 bison flex perl ragel
     ```
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell.
@@ -147,7 +147,7 @@ Visual Studio Community 2013 is the first free version to have been bundled with
 2. Under an "MSYS2 Shell", run:
 
     ```bash
-    $ pacman -S base-devel tar patch autoconf autoconf-archive automake libtool make git unzip zip p7zip nasm yasm pkg-config gnupg mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL mingw-w64-x86_64-ragel
+    $ pacman -S base-devel tar patch autoconf autoconf-archive automake libtool make git unzip zip p7zip nasm pkg-config gnupg mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL mingw-w64-x86_64-ragel
     ```
 
 3. From the "Visual Studio 2017" folder found inside the Start menu, open:
