@@ -1,6 +1,6 @@
 Introduction
 ------------
-This page contains a description of the environments that are used to build the JavaCPP Presets for [Android (ARM, ARM64, x86, and x86_64)](#android-arm-arm64-x86-and-x86_64), [Linux (x86 and x86_64)](#linux-x86-and-x86_64), [Linux (ARM)](#linux-arm), [Mac OS X (x86_64)](#mac-os-x-x86_64), and [Windows (x86 and x86_64)](#windows-x86-and-x86_64). We also explain our choices given the requirements and provide some recommendations. Furthermore, JavaCPP is by no means limited to these platforms, so if you happen to know how to set up an environment for other platforms, by all means, please do add that information to this page to share with others. Thank you!
+This page contains a description of the environments that are used to build the JavaCPP Presets for [Android (ARM, ARM64, x86, and x86_64)](#android-arm-arm64-x86-and-x86_64), [Linux (x86 and x86_64)](#linux-x86-and-x86_64), [Linux (ARM)](#linux-arm), [Mac OS X (x86_64)](#mac-os-x-x86_64), and [Windows (x86 and x86_64)](#windows-x86-and-x86_64). We also explain our choices given the requirements and provide some recommendations. This information more or less reflects what is used for the [builds with GitHub Actions](http://bytedeco.org/builds/), whose scripts offer more precision about the exact dependencies used for releases. Furthermore, JavaCPP is by no means limited to these platforms, so if you happen to know how to set up an environment for other platforms, by all means, please do add that information to this page to share with others. Thank you!
 
 
 Prerequisites for all platforms
@@ -63,7 +63,7 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install centos-release-scl-rh epel-release
-    $ yum install devtoolset-7 rh-git218 rh-java-common-ant rh-maven35 ccache clang gcc-c++ gcc-gfortran java-1.8.0-openjdk-devel python python36-devel python36-pip swig file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool bison flex perl nasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel curl-devel expat-devel gettext-devel openssl-devel zlib-devel SDL-devel libva-devel libxkbcommon-devel libxkbcommon-x11-devel xcb-util* fontconfig-devel libffi-devel ragel
+    $ yum install devtoolset-7 rh-git218 rh-java-common-ant rh-maven35 boost-devel ccache clang gcc-c++ gcc-gfortran java-1.8.0-openjdk-devel python python36-devel python36-pip swig file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool bison flex perl nasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel curl-devel expat-devel gettext-devel openssl-devel zlib-devel SDL-devel libva-devel libxkbcommon-devel libxkbcommon-x11-devel xcb-util* fontconfig-devel libffi-devel ragel ocl-icd-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
     $ scl enable devtoolset-7 rh-git218 rh-java-common rh-maven35 bash
     ```
@@ -79,7 +79,7 @@ where `linux-xxx` is either `linux-x86` or `linux-x86_64`.
 
 Linux (ARM)
 -----------
-There are a growing number of arm platforms running Linux, though testing of this build has mainly focussed on the Pi family of products. It's recommended to use the cross compiling approach, this is what happens automatically via Travis for every pull for testing, and for commits to provide up to date snapshots. If you just want the latest functionality, it's worth using these snapshot builds. However, it's possible to build natively on the target device too, both approaches are described here.
+There are a growing number of arm platforms running Linux, though testing of this build has mainly focussed on the Pi family of products. It's recommended to use the cross compiling approach, this is what happens automatically via GitHub Actions for every pull for testing, and for commits to provide up to date snapshots. If you just want the latest functionality, it's worth using these snapshot builds. However, it's possible to build natively on the target device too, both approaches are described here.
 
 ### Cross compile
 For an Ubuntu host, the following steps should work - but you may need to tune depending on your existing host setup, OS version, package conflicts etc. Alternatively you could build in a clean Docker container.
@@ -127,7 +127,7 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
 
     ```bash
     $ brew cask install cuda java
-    $ brew install ccache gcc swig autoconf-archive automake bazel cmake libomp libtool libusb ant maven nasm xz pkg-config sdl gpg1 bison flex perl ragel
+    $ brew install boost ccache gcc swig autoconf-archive automake bazel cmake libomp libtool libusb ant maven nasm xz pkg-config sdl gpg1 bison flex perl ragel
     ```
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell.
@@ -147,7 +147,7 @@ Visual Studio Community 2013 is the first free version to have been bundled with
 2. Under an "MSYS2 Shell", run:
 
     ```bash
-    $ pacman -S base-devel tar patch autoconf autoconf-archive automake libtool make git unzip zip p7zip nasm pkg-config gnupg mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL mingw-w64-x86_64-ragel
+    $ pacman -S base-devel tar patch autoconf autoconf-archive automake make git unzip zip p7zip pkg-config gnupg mingw-w64-x86_64-nasm mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL mingw-w64-x86_64-ragel
     ```
 
 3. From the "Visual Studio 2017" folder found inside the Start menu, open:

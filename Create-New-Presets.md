@@ -13,7 +13,7 @@ Please make sure to install all the required software as indicated in their `REA
 
   1. Create a new subdirectory whose name corresponds to the desired final name of the JAR file and artifact, which should be all lowercase by convention.
   2. Inside this new subdirectory, create new project files as described in detail in the following sections: the `cppbuild.sh` file, the `pom.xml` file, and the Java configuration files in the `org.bytedeco.<moduleName>.presets` package, as well as at least one `platform/pom.xml` file.
-  3. After confirming that everything is in a working order by running `mvn clean install` inside the `javacpp-presets` directory, add the necessary entries to the `.travis.yml` and `.appveyor.yml` files for the CI servers, send a pull request to have your code added to the main repository, and check [the status of your builds](http://bytedeco.org/builds/) to make sure everything passes.
+  3. After confirming that everything is in a working order by running `mvn clean install` inside the `javacpp-presets` directory, add the necessary files to the `.github/workflows` directory for the CI servers, send a pull request to have your code added to the main repository, and check [the status of your builds](http://bytedeco.org/builds/) to make sure everything passes.
 
 To make the explanations clearer, the sample content below was actually designed to build and wrap a small, simple, but popular library: [zlib](http://www.zlib.net/). (In fact, it comes bundled with the JDK as part of the [java.util.zip package](http://docs.oracle.com/javase/7/docs/api/java/util/zip/package-summary.html).) To get a quick impression of the whole procedure, please feel free to copy/paste into the appropriate files and try it out that way. There is also a `helloworld` sample project in the `helloworld` branch ready to be built:
   * https://github.com/bytedeco/javacpp-presets/tree/helloworld/helloworld
@@ -370,15 +370,15 @@ Finally, we should create at least one `pom.xml` as below that depends on the ar
                   <file>${project.build.directory}/${project.artifactId}.jar</file>
                   <moduleInfoSource>
                     module org.bytedeco.${javacpp.moduleId}.platform {
-                      requires org.bytedeco.${javacpp.moduleId}.android.arm;
-                      requires org.bytedeco.${javacpp.moduleId}.android.arm64;
-                      requires org.bytedeco.${javacpp.moduleId}.android.x86;
-                      requires org.bytedeco.${javacpp.moduleId}.android.x86_64;
-                      requires org.bytedeco.${javacpp.moduleId}.linux.x86;
-                      requires org.bytedeco.${javacpp.moduleId}.linux.x86_64;
-                      requires org.bytedeco.${javacpp.moduleId}.macosx.x86_64;
-                      requires org.bytedeco.${javacpp.moduleId}.windows.x86;
-                      requires org.bytedeco.${javacpp.moduleId}.windows.x86_64;
+                      requires static org.bytedeco.${javacpp.moduleId}.android.arm;
+                      requires static org.bytedeco.${javacpp.moduleId}.android.arm64;
+                      requires static org.bytedeco.${javacpp.moduleId}.android.x86;
+                      requires static org.bytedeco.${javacpp.moduleId}.android.x86_64;
+                      requires static org.bytedeco.${javacpp.moduleId}.linux.x86;
+                      requires static org.bytedeco.${javacpp.moduleId}.linux.x86_64;
+                      requires static org.bytedeco.${javacpp.moduleId}.macosx.x86_64;
+                      requires static org.bytedeco.${javacpp.moduleId}.windows.x86;
+                      requires static org.bytedeco.${javacpp.moduleId}.windows.x86_64;
                     }
                   </moduleInfoSource>
                 </module>
@@ -394,7 +394,7 @@ Finally, we should create at least one `pom.xml` as below that depends on the ar
 
 Now, inside the parent directory of `javacpp-presets`, after adding the module name `zlib` to the module lists in the parent `pom.xml` file, and the corresponding path in the parent `platform/pom.xml` one, we can try to build the project by calling `mvn clean install --projects .,zlib` followed by `mvn clean install -f platform --projects ../zlib/platform -Djavacpp.platform.host`. If all goes well, we should see lines among the output of Maven that confirm that the target class and the native wrapping library get created. If you are having trouble getting JavaCPP to parse the header files or to generate proper interfaces for your libraries, please [open a new issue](https://github.com/bytedeco/javacpp/issues) about that so we can fix it.
 
-When satisfied with the overall result, please send a pull request with your changes! Moreover, since portability is one of Java's main benefits, we should offer binaries for as many platforms as possible, so please consider offering builds for platforms other than your own, which we can easily [test and debug remotely on AppVeyor and Travis CI](http://bytedeco.org/builds/). Nevertheless, other contributors will hopefully do the same for your library presets on platforms that interest them.
+When satisfied with the overall result, please send a pull request with your changes! Moreover, since portability is one of Java's main benefits, we should offer binaries for as many platforms as possible, so please consider offering builds for platforms other than your own, which we can easily [test and debug remotely with GitHub Actions](http://bytedeco.org/builds/). Nevertheless, other contributors will hopefully do the same for your library presets on platforms that interest them.
 
 If you are looking for a more "turnkey solution", please refer to these commercial services offered on [xs:code](https://xscode.com/):
   * https://xscode.com/bytedeco/javacpp-presets
