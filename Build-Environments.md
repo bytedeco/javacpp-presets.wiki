@@ -63,7 +63,7 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install centos-release-scl-rh epel-release
-    $ yum install devtoolset-7 rh-git218 rh-java-common-ant rh-maven35 boost-devel ccache clang gcc-c++ gcc-gfortran java-1.8.0-openjdk-devel python python36-devel python36-pip swig file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool bison flex perl nasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel curl-devel expat-devel gettext-devel openssl-devel zlib-devel SDL-devel libva-devel libxkbcommon-devel libxkbcommon-x11-devel xcb-util* fontconfig-devel libffi-devel ragel ocl-icd-devel
+    $ yum install devtoolset-7 rh-git218 rh-java-common-ant rh-maven35 boost-devel ccache clang gcc-c++ gcc-gfortran java-1.8.0-openjdk-devel ant python python36-devel python36-pip swig file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool bison flex perl nasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel curl-devel expat-devel gettext-devel openssl-devel bzip2-devel zlib-devel SDL-devel libva-devel libxkbcommon-devel libxkbcommon-x11-devel xcb-util* fontconfig-devel libffi-devel ragel ocl-icd-devel GeoIP-devel pcre-devel ssdeep-devel yajl-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
     $ scl enable devtoolset-7 rh-git218 rh-java-common rh-maven35 bash
     ```
@@ -86,8 +86,8 @@ For an Ubuntu host, the following steps should work - but you may need to tune d
 ```bash
 $ sudo dpkg --add-architecture i386
 $ sudo apt-get update
-$ sudo apt-get install libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1
-$ sudo apt-get install ccache clang ant maven python swig git file wget unzip tar bzip2 gzip patch autoconf-archive automake make cmake libtool perl nasm gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g
+$ sudo apt-get install python python2.7 python-minimal python2.7-minimal libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1 rpm libasound2-dev:armhf freeglut3-dev:armhf libgtk2.0-dev:armhf libusb-dev:armhf libusb-1.0-0-dev:armhf libffi-dev:armhf libbz2-dev:armhf zlib1g-dev:armhf libxcb1-dev:armhf
+$ sudo apt-get install pkg-config ccache clang default-jre-headless openjdk-8-jdk-headless ant maven python python3.6-dev python3-pip swig git file wget unzip tar bzip2 gzip patch autoconf-archive autogen automake make cmake libtool bison flex perl nasm curl gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g libffi-dev libbz2-dev zlib1g-dev
 $ git -C ~/ clone https://github.com/raspberrypi/tools
 $ export PATH=$PATH:~/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin
 $ git clone https://github.com/bytedeco/javacpp-presets.git
@@ -100,7 +100,7 @@ You can compile directly on the device as well, for the Pi series this can be ve
 Basic steps required here are:
 ```bash
 $ sudo apt-get update
-$ sudo apt-get install ccache clang ant maven python swig git file wget unzip tar bzip2 gzip patch autoconf-archive automake make cmake libtool perl nasm gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g
+$ sudo apt-get install pkg-config ccache clang default-jre-headless openjdk-8-jdk-headless ant maven python python3.6-dev python3-pip swig git file wget unzip tar bzip2 gzip patch autoconf-archive autogen automake make cmake libtool bison flex perl nasm curl gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g libffi-dev libbz2-dev zlib1g-dev
 $ git clone https://github.com/bytedeco/javacpp-presets.git
 $ cd javacpp-presets
 $ mvn install -Djavacpp.platform=linux-armhf -Dmaven.javadoc.skip=true
@@ -127,7 +127,7 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
 
     ```bash
     $ brew cask install cuda java
-    $ brew install boost ccache gcc swig autoconf-archive automake bazel cmake libomp libtool libusb ant maven nasm xz pkg-config sdl gpg1 bison flex perl ragel
+    $ brew install boost ccache gcc swig autoconf-archive automake bazel cmake libomp libtool libusb ant maven nasm xz pkg-config sdl gpg1 bison flex perl ragel binutils gradle gmp isl libmpc mpfr geoip pcre ssdeep yajl
     ```
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell.
@@ -140,7 +140,7 @@ $ mvn clean install -Djavacpp.platform=macosx-x86_64
 
 Windows (x86 and x86_64)
 ------------------------
-Visual Studio Community 2013 is the first free version to have been bundled with support for C++11, OpenMP, the Windows SDK, and everything else from Microsoft, but we recommend installing version 2017 of Visual Studio since it is needed by some libraries, which consequently requires Windows 7. Still, to run the bash scripts and compile some things that the Microsoft C/C++ Compiler does not support, we need to install manually a few more things.
+Visual Studio Community 2013 is the first free version to have been bundled with support for C++11, OpenMP, the Windows SDK, and everything else from Microsoft, but we recommend installing version 2019 of Visual Studio since it is needed by some libraries, which consequently requires Windows 7. Still, to run the bash scripts and compile some things that the Microsoft C/C++ Compiler does not support, we need to install manually a few more things.
 
 ### Preparations
 1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Ant](https://ant.apache.org/bindownload.cgi), [Bazel](https://github.com/bazelbuild/bazel/releases), [CMake](https://cmake.org/download/), [Maven](https://maven.apache.org/download.cgi), [Ninja](https://ninja-build.org/), [MSYS2](https://www.msys2.org/), [Python 2.7](https://www.python.org/downloads/release/python-2714/), [Python 3.6](https://www.python.org/downloads/release/python-367/), [Visual Studio Community](https://visualstudio.microsoft.com/downloads/), [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk), and [CUDA](https://developer.nvidia.com/cuda-downloads).
@@ -150,9 +150,9 @@ Visual Studio Community 2013 is the first free version to have been bundled with
     $ pacman -S base-devel tar patch autoconf autoconf-archive automake make git unzip zip p7zip pkg-config gnupg mingw-w64-x86_64-nasm mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL mingw-w64-x86_64-ragel
     ```
 
-3. From the "Visual Studio 2017" folder found inside the Start menu, open:
-    - "x86 Native Tools Command Prompt for VS 2017" and run `c:\msys64\mingw32.exe` inside
-    - "x64 Native Tools Command Prompt for VS 2017" and run `c:\msys64\mingw64.exe` inside
+3. From the "Visual Studio 2019" folder found inside the Start menu, open:
+    - "x86 Native Tools Command Prompt for VS 2019" and run `c:\msys64\mingw32.exe` inside
+    - "x64 Native Tools Command Prompt for VS 2019" and run `c:\msys64\mingw64.exe` inside
     - Making sure the `MSYS2_PATH_TYPE=inherit` line is *not* commented out in `mingw64.ini` or `mingw32.ini`.
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell.

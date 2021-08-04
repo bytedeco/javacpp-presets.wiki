@@ -10,9 +10,9 @@ For applications depending on artifacts with names ending with `-platform`, to l
 mvn -Djavacpp.platform=linux-x86_64 ...
 ```
 
-To include binaries for 2 or more platforms, we can rely on a different set of profiles, but always starting by setting the `javacpp.platform.custom` system property to reset the default one from `javacpp.platform`. For example, in the case of the host platform, Linux, and Windows, we can use commands starting with:
+To include binaries for 2 or more platforms, we can rely on a different set of profiles, but always starting by setting the `javacpp.platform.custom` system property to reset the default one from `javacpp.platform`. For example, in the case of the host platform, plus Mac and Windows, we can use commands starting with:
 ```bash
-mvn -Djavacpp.platform.custom -Djavacpp.platform.host -Djavacpp.platform.linux-x86_64 -Djavacpp.platform.windows-x86_64 ...
+mvn -Djavacpp.platform.custom -Djavacpp.platform.host -Djavacpp.platform.macosx-x86_64 -Djavacpp.platform.windows-x86_64 ...
 ```
 
 **Note**: This works only with Maven. It does not work with Gradle, sbt, or any other build system, but we can do something similar to that using [Gradle JavaCPP](https://github.com/bytedeco/gradle-javacpp), [SBT-JavaCPP](https://github.com/bytedeco/sbt-javacpp), or [SBT-JavaCV](https://github.com/bytedeco/sbt-javacv).
@@ -23,12 +23,12 @@ Including binaries only for mobile platforms
 Mobile platforms (Android and iOS) typically rely on Gradle for their build systems, so the trick mentionned above does not work. Although we can use [Gradle JavaCPP](https://github.com/bytedeco/gradle-javacpp), since the artifacts that are useful to a given mobile application are determined at build time, we can also directly specify only the desired artifacts in the build file--without relying on any `-platform` artifacts. For example, to include only binaries useful for FFmpeg on `android-arm64` and `android-x86_64` platforms, we can use entries such as the following inside the `dependencies { }` block of the `app/build.gradle` file:
 
 ```groovy
-implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.3'
-implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.3', classifier: 'android-arm64'
-implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.3', classifier: 'android-x86_64'
-implementation group: 'org.bytedeco', name: 'ffmpeg', version: '4.2.2-1.5.3'
-implementation group: 'org.bytedeco', name: 'ffmpeg', version: '4.2.2-1.5.3', classifier: 'android-arm64'
-implementation group: 'org.bytedeco', name: 'ffmpeg', version: '4.2.2-1.5.3', classifier: 'android-x86_64'
+implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.6'
+implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.6', classifier: 'android-arm64'
+implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.6', classifier: 'android-x86_64'
+implementation group: 'org.bytedeco', name: 'ffmpeg', version: '4.4-1.5.6'
+implementation group: 'org.bytedeco', name: 'ffmpeg', version: '4.4-1.5.6', classifier: 'android-arm64'
+implementation group: 'org.bytedeco', name: 'ffmpeg', version: '4.4-1.5.6', classifier: 'android-x86_64'
 ```
 
 
@@ -39,7 +39,7 @@ On the other hand, to remove all dependencies related to a given library for all
     <dependency>
         <groupId>org.bytedeco</groupId>
         <artifactId>javacv-platform</artifactId>
-        <version>1.5.3</version>
+        <version>1.5.6</version>
         <exclusions>
             <exclusion>
                 <groupId>org.bytedeco</groupId>
