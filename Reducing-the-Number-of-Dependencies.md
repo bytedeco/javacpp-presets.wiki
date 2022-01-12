@@ -20,7 +20,7 @@ mvn -Djavacpp.platform.custom -Djavacpp.platform.host -Djavacpp.platform.macosx-
 
 Including binaries only for mobile platforms
 --------------------------------------------
-Mobile platforms (Android and iOS) typically rely on Gradle for their build systems, so the trick mentionned above does not work. Although we can use [Gradle JavaCPP](https://github.com/bytedeco/gradle-javacpp), since the artifacts that are useful to a given mobile application are determined at build time, we can also directly specify only the desired artifacts in the build file--without relying on any `-platform` artifacts. For example, to include only binaries useful for FFmpeg on `android-arm64` and `android-x86_64` platforms, we can use entries such as the following inside the `dependencies { }` block of the `app/build.gradle` file:
+Mobile platforms (Android and iOS) typically rely on Gradle for their build systems, so the trick mentioned above does not work. Although we can use [Gradle JavaCPP](https://github.com/bytedeco/gradle-javacpp), since the artifacts that are useful to a given mobile application are determined at build time, we can also directly specify only the desired artifacts in the build file--without relying on any `-platform` artifacts. For example, to include only binaries useful for FFmpeg on `android-arm64` and `android-x86_64` platforms, we can use entries such as the following inside the `dependencies { }` block of the `app/build.gradle` file:
 
 ```groovy
 implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.6'
@@ -49,7 +49,7 @@ On the other hand, to remove all dependencies related to a given library for all
     </dependency>
 ```
 
-**Note**: This works the same with similar features in Gradle, sbt, and other build systems. We can use this method, and then readd only the desired artifacts in the way mentionned above in the previous section.
+**Note**: This works the same with similar features in Gradle, sbt, and other build systems. We can use this method, and then re-add only the desired artifacts in the way mentioned above in the previous section.
 
 
 ---
