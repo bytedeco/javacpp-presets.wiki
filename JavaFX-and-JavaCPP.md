@@ -9,7 +9,7 @@ However they differ in what each artifact contains. Here are two examples: `java
 
 | | Common artifact | Platform artifact |
 | --- | --- | ---|
-| Name | `javafx-graphics-17.0.2.jar` | `javafx-base-17.0.2-linux.jar` |
+| Name | `javafx-graphics-17.0.2.jar` | `javafx-graphics-17.0.2-linux.jar` |
 | Content | Nothing | Java classes and native libraries |
 | JPMS module | `javafx.graphicsEmpty` (automatic module) | `javafx.graphics` |
 
