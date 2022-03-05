@@ -47,5 +47,5 @@ add the necessary features to JavaFX Maven Plugin (see [this PR](https://github.
 but they have not been finalized.
 
 At the end of the day, there is no good solution for building a JLink image with both JavaCPP and JavaFX maven artifacts.
-We suggest instead to download a JDK including JavaFX from [Gluon](https://gluonhq.com/products/javafx/) or [Azul](https://www.azul.com/downloads/?package=jdk), and
-the JavaFX maven dependencies from your POM, and use the Apache JLink Maven plugin.
+We suggest instead to download a JDK including JavaFX from [Gluon](https://gluonhq.com/products/javafx/) or [Azul](https://www.azul.com/downloads/?package=jdk),
+remove the JavaFX maven dependencies from your POM, and use the Apache JLink Maven plugin.
