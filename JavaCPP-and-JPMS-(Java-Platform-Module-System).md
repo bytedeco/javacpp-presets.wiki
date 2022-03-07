@@ -77,4 +77,4 @@ automatically populates the image from Maven depenencies. So you must configure 
 skip this step and build a package image from the jlink image and then a package from the package image.
 [Akman JPackage Maven plugin](https://akman.github.io/jpackage-maven-plugin/plugin-info.html) provides a practical
 Maven interface to jpackage. [This issue](https://github.com/Akman/jpackage-maven-plugin/issues/8) has been filed. If accepted,
-the JPackage maven plugin could be use also for the runtime image creation.
+the JPackage maven plugin could be used also for the runtime image creation.
