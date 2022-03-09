@@ -38,11 +38,12 @@ but that's not currently the case (see [this issue](https://issues.apache.org/ji
 or if JavaFX common artifacts were true named modules.
 
 Another option is to use the JavaFX Maven plugin and its `jlink` goal.
-Unlike the Apache plugin, this plugin builds jlink image by resolving the module graph,
-starting from the application module descriptor, and looking for the required modules
-in the maven dependencies. This work well for JavaFX, since the automatic module, which is
+Unlike the Apache plugin, this plugin only adds the application module as the root of the module graph,
+and relies on module descriptors to bring other required modules in the graph.
+This work well for JavaFX, since the automatic module, which is
 not required, will be skipped and not included in the image. But not for JavaCPP, since
-the platform artifacts won't be included in the image. Some attempts have been made to
+the platform artifacts won't be included in the image. There is currently no way with this plugin
+to generate other `--add-modules` argument for jlink. Some attempts have been made to
 add the necessary features to JavaFX Maven Plugin (see [this PR](https://github.com/openjfx/javafx-maven-plugin/issues/104#issuecomment-710116391)),
 but they have not been finalized.
 
