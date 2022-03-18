@@ -20,7 +20,7 @@ Android (ARM, ARM64, x86, and x86_64)
 To produce native libraries for Android, we basically only need to install the JDK and the NDK, which is available for Linux, Mac OS X, and Windows. However, the build scripts of some libraries only run correctly under Linux, so we recommend using a recent distribution of Linux (such as Fedora or Ubuntu) as build environment for Android.
 
 ### Preparations
-1. Download the latest supported version of the [NDK](https://developer.android.com/ndk/downloads/), which is r18b at the time of this writing and features Clang with libc++ instead of GCC with libstdc++, among other things. 
+1. Download the latest supported version of the [NDK](https://developer.android.com/ndk/downloads/), which is r21e at the time of this writing and features Clang with libc++ instead of GCC with libstdc++, among other things.
    * **Note**: OpenBLAS requires a Fortran compiler to build the optional LAPACK library. For this, download the [gcc-arm-linux-x86_64.tar.bz2](https://github.com/buffer51/android-gfortran/releases/download/r13b/gcc-arm-linux-x86_64.tar.bz2) and [gcc-x86-linux-x86_64.tar.bz2](https://github.com/buffer51/android-gfortran/releases/download/r13b/gcc-x86-linux-x86_64.tar.bz2) toolchains with Fortran compiler and follow the instructions from https://github.com/buffer51/android-gfortran to deploy the toolchains into the NDK folder.
 2. Install the NDK under, for example, `~/Android/android-ndk`, where the build scripts will look for it by default.
 3. Finally, make sure to have installed at least OpenJDK and Maven as per the instructions of your distribution.
@@ -63,9 +63,9 @@ To produce native libraries that can run on the largest possible number of Linux
     ```bash
     $ ln -s /usr/local/lib/bazel/bin/bazel /usr/local/bin/bazel
     $ yum install centos-release-scl-rh epel-release
-    $ yum install devtoolset-7 rh-git218 rh-java-common-ant rh-maven35 boost-devel ccache clang gcc-c++ gcc-gfortran java-1.8.0-openjdk-devel ant python python36-devel python36-pip swig file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool bison flex perl nasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel curl-devel expat-devel gettext-devel openssl-devel bzip2-devel zlib-devel SDL-devel libva-devel libxkbcommon-devel libxkbcommon-x11-devel xcb-util* fontconfig-devel libffi-devel ragel ocl-icd-devel GeoIP-devel pcre-devel ssdeep-devel yajl-devel
+    $ yum install devtoolset-9 rh-git218 rh-java-common-ant rh-maven35 boost-devel ccache clang gcc-c++ gcc-gfortran java-1.8.0-openjdk-devel ant python python3-devel python3-pip swig file which wget unzip tar bzip2 gzip xz patch autoconf-archive automake make cmake3 libtool bison flex perl nasm alsa-lib-devel freeglut-devel gtk2-devel libusb-devel libusb1-devel curl-devel expat-devel gettext-devel openssl-devel bzip2-devel zlib-devel SDL2-devel libva-devel libxkbcommon-devel libxkbcommon-x11-devel xcb-util* fontconfig-devel libffi-devel ragel ocl-icd-devel GeoIP-devel pcre-devel ssdeep-devel yajl-devel
     $ yum install `rpm -qa | sed s/.x86_64$/.i686/`
-    $ scl enable devtoolset-7 rh-git218 rh-java-common rh-maven35 bash
+    $ scl enable devtoolset-9 rh-git218 rh-java-common rh-maven35 bash
     ```
 
 5. Run the "Prerequisites for all platforms" tasks inside the shell.
@@ -79,28 +79,31 @@ where `linux-xxx` is either `linux-x86` or `linux-x86_64`.
 
 Linux (ARM)
 -----------
-There are a growing number of arm platforms running Linux, though testing of this build has mainly focussed on the Pi family of products. It's recommended to use the cross compiling approach, this is what happens automatically via GitHub Actions for every pull for testing, and for commits to provide up to date snapshots. If you just want the latest functionality, it's worth using these snapshot builds. However, it's possible to build natively on the target device too, both approaches are described here.
+There are a growing number of arm platforms running Linux, though testing of this build has mainly focused on the Pi family of products. It's recommended to use the cross compiling approach, this is what happens automatically via GitHub Actions for every pull for testing, and for commits to provide up to date snapshots. If you just want the latest functionality, it's worth using these snapshot builds. However, it's possible to build natively on the target device too, both approaches are described here.
 
 ### Cross compile
 For an Ubuntu host, the following steps should work - but you may need to tune depending on your existing host setup, OS version, package conflicts etc. Alternatively you could build in a clean Docker container.
 ```bash
 $ sudo dpkg --add-architecture i386
 $ sudo apt-get update
-$ sudo apt-get install python python2.7 python-minimal python2.7-minimal libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1 rpm libasound2-dev:armhf freeglut3-dev:armhf libgtk2.0-dev:armhf libusb-dev:armhf libusb-1.0-0-dev:armhf libffi-dev:armhf libbz2-dev:armhf zlib1g-dev:armhf libxcb1-dev:armhf
-$ sudo apt-get install pkg-config ccache clang default-jre-headless openjdk-8-jdk-headless ant maven python python3.6-dev python3-pip swig git file wget unzip tar bzip2 gzip patch autoconf-archive autogen automake make cmake libtool bison flex perl nasm curl gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g libffi-dev libbz2-dev zlib1g-dev
+$ sudo apt-get install python3 python2.7 python3-minimal python2.7-minimal libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1 rpm libasound2-dev:armhf freeglut3-dev:armhf libgtk2.0-dev:armhf libusb-dev:armhf libusb-1.0-0-dev:armhf libffi-dev:armhf libbz2-dev:armhf zlib1g-dev:armhf libxcb1-dev:armhf
+$ sudo apt-get install pkg-config ccache clang openjdk-8-jdk-headless ant maven python python3-pip swig git file wget unzip tar bzip2 gzip patch autoconf-archive autogen automake make cmake libtool bison flex perl nasm curl gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g libffi-dev libbz2-dev zlib1g-dev
 $ git -C ~/ clone https://github.com/raspberrypi/tools
 $ export PATH=$PATH:~/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin
 $ git clone https://github.com/bytedeco/javacpp-presets.git
 $ cd javacpp-presets
 $ mvn install -Djavacpp.platform=linux-armhf -Djavacpp.platform.compiler=arm-linux-gnueabihf-g++
 ```
+
+**Note**: The toolchains from https://github.com/raspberrypi/tools are deprecated. It is recommended to use the ones from Ubuntu instead.
+
 ### Native compile
 You can compile directly on the device as well, for the Pi series this can be very time consuming (OpenCV takes approx 2h on a Pi3, FFmpeg around 1h, etc). You'll also need to increase your swap size for packages such as OpenBLAS - which can be detrimental to the SD card.
 
 Basic steps required here are:
 ```bash
 $ sudo apt-get update
-$ sudo apt-get install pkg-config ccache clang default-jre-headless openjdk-8-jdk-headless ant maven python python3.6-dev python3-pip swig git file wget unzip tar bzip2 gzip patch autoconf-archive autogen automake make cmake libtool bison flex perl nasm curl gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g libffi-dev libbz2-dev zlib1g-dev
+$ sudo apt-get install pkg-config ccache clang openjdk-8-jdk-headless ant maven python python3-pip swig git file wget unzip tar bzip2 gzip patch autoconf-archive autogen automake make cmake libtool bison flex perl nasm curl gfortran libasound2-dev freeglut3-dev libgtk2.0-dev libusb-dev zlib1g libffi-dev libbz2-dev zlib1g-dev
 $ git clone https://github.com/bytedeco/javacpp-presets.git
 $ cd javacpp-presets
 $ mvn install -Djavacpp.platform=linux-armhf -Dmaven.javadoc.skip=true
@@ -126,8 +129,7 @@ OS X Mavericks (10.9) is the first version of Mac OS X to support C++11 fully an
 3. Run the following commands to install CUDA, GCC, and the JDK, among other things that are not part of Xcode:
 
     ```bash
-    $ brew cask install cuda java
-    $ brew install boost ccache gcc swig autoconf-archive automake bazel cmake libomp libtool libusb ant maven nasm xz pkg-config sdl gpg1 bison flex perl ragel binutils gradle gmp isl libmpc mpfr geoip pcre ssdeep yajl
+    $ brew install boost ccache cuda gcc java swig autoconf-archive automake bazel cmake libomp libtool libusb ant maven nasm xz pkg-config sdl2 gpg1 bison flex perl ragel binutils gradle gmp isl libmpc mpfr geoip pcre ssdeep yajl
     ```
 
 4. Run the "Prerequisites for all platforms" tasks inside the shell.
@@ -143,11 +145,11 @@ Windows (x86 and x86_64)
 Visual Studio Community 2013 is the first free version to have been bundled with support for C++11, OpenMP, the Windows SDK, and everything else from Microsoft, but we recommend installing version 2019 of Visual Studio since it is needed by some libraries, which consequently requires Windows 7. Still, to run the bash scripts and compile some things that the Microsoft C/C++ Compiler does not support, we need to install manually a few more things.
 
 ### Preparations
-1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Ant](https://ant.apache.org/bindownload.cgi), [Bazel](https://github.com/bazelbuild/bazel/releases), [CMake](https://cmake.org/download/), [Maven](https://maven.apache.org/download.cgi), [Ninja](https://ninja-build.org/), [MSYS2](https://www.msys2.org/), [Python 2.7](https://www.python.org/downloads/release/python-2714/), [Python 3.6](https://www.python.org/downloads/release/python-367/), [Visual Studio Community](https://visualstudio.microsoft.com/downloads/), [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk), and [CUDA](https://developer.nvidia.com/cuda-downloads).
+1. Install the [Java SE Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/), [Ant](https://ant.apache.org/bindownload.cgi), [Bazel](https://github.com/bazelbuild/bazel/releases), [CMake](https://cmake.org/download/), [Maven](https://maven.apache.org/download.cgi), [Ninja](https://ninja-build.org/), [MSYS2](https://www.msys2.org/), [Python 2.7](https://www.python.org/downloads/), [Python 3.x](https://www.python.org/downloads/), [Visual Studio Community](https://visualstudio.microsoft.com/downloads/), [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/), and [CUDA](https://developer.nvidia.com/cuda-downloads).
 2. Under an "MSYS2 Shell", run:
 
     ```bash
-    $ pacman -S base-devel tar patch autoconf autoconf-archive automake make git unzip zip p7zip pkg-config gnupg mingw-w64-x86_64-nasm mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL mingw-w64-i686-SDL mingw-w64-x86_64-ragel
+    $ pacman -S base-devel tar patch autoconf autoconf-archive automake libtool make git unzip zip p7zip pkg-config gnupg mingw-w64-x86_64-nasm mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-gcc mingw-w64-i686-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-i686-gcc-fortran mingw-w64-x86_64-libwinpthread-git mingw-w64-i686-libwinpthread-git mingw-w64-x86_64-SDL2 mingw-w64-i686-SDL2 mingw-w64-x86_64-ragel
     ```
 
 3. From the "Visual Studio 2019" folder found inside the Start menu, open:

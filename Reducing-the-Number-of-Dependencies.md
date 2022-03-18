@@ -23,12 +23,12 @@ Including binaries only for mobile platforms
 Mobile platforms (Android and iOS) typically rely on Gradle for their build systems, so the trick mentioned above does not work. Although we can use [Gradle JavaCPP](https://github.com/bytedeco/gradle-javacpp), since the artifacts that are useful to a given mobile application are determined at build time, we can also directly specify only the desired artifacts in the build file--without relying on any `-platform` artifacts. For example, to include only binaries useful for FFmpeg on `android-arm64` and `android-x86_64` platforms, we can use entries such as the following inside the `dependencies { }` block of the `app/build.gradle` file:
 
 ```groovy
-implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.6'
-implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.6', classifier: 'android-arm64'
-implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.6', classifier: 'android-x86_64'
-implementation group: 'org.bytedeco', name: 'ffmpeg', version: '4.4-1.5.6'
-implementation group: 'org.bytedeco', name: 'ffmpeg', version: '4.4-1.5.6', classifier: 'android-arm64'
-implementation group: 'org.bytedeco', name: 'ffmpeg', version: '4.4-1.5.6', classifier: 'android-x86_64'
+implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.7'
+implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.7', classifier: 'android-arm64'
+implementation group: 'org.bytedeco', name: 'javacpp', version: '1.5.7', classifier: 'android-x86_64'
+implementation group: 'org.bytedeco', name: 'ffmpeg', version: '5.0-1.5.7'
+implementation group: 'org.bytedeco', name: 'ffmpeg', version: '5.0-1.5.7', classifier: 'android-arm64'
+implementation group: 'org.bytedeco', name: 'ffmpeg', version: '5.0-1.5.7', classifier: 'android-x86_64'
 ```
 
 
@@ -39,7 +39,7 @@ On the other hand, to remove all dependencies related to a given library for all
     <dependency>
         <groupId>org.bytedeco</groupId>
         <artifactId>javacv-platform</artifactId>
-        <version>1.5.6</version>
+        <version>1.5.7</version>
         <exclusions>
             <exclusion>
                 <groupId>org.bytedeco</groupId>
