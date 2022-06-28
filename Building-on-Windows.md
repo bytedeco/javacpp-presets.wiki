@@ -89,7 +89,7 @@ Don't forget the period in the beginning of the projects list!
 
 
 
-## Installation Recipe for Visual Studiuo 2015 and Windows 10
+## Installation Recipe for Visual Studio 2019 and Windows 10
 
 • Download and install msys2-x86_64-20161025 to C:\msys64  
 `http://msys2.github.io/`
@@ -120,25 +120,28 @@ pacman -U mingw-w64-x86_64-tools-git-6.0.0.5079.3b7a42fd-1-any.pkg.tar.xz
 • Inside the C:\msys64 edit the new files mingw32.ini and mingw64.ini. Remove the # at line 4 resulting in:  
 `MSYS2_PATH_TYPE=inherit`
 
-• Install Visual Studio 2015 Community Edition and the Windows 10 SDK  
+• Install Visual Studio 2019 Community Edition with "Desktop development with C++" workload
 ```
-https://www.visualstudio.com/downloads/  
+https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16
+```
+
+• Install Windows 10 SDK 
+```
 https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk
 ```
 
-• Start the command line tool "VS2015 x64 Native Tools Command Prompt" inside the directory:  
-`C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2015\Visual Studio Tools\Windows Desktop Command Prompts`
+• Start the command line tool "x64 Native Tools Command Prompt for VS 2019" inside the directory:  
+`C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Visual Studio 2019\Visual Studio Tools\VC`
 
 • Navigate to the C:\msys64 directory and run mingw64.exe  
 
-• Check the path (look for /c/Program Files (x86)/Microsoft Visual Studio 14.0/Common7/Tools)  
+• Check the path (look for `/c/Program Files (x86)/Microsoft Visual Studio/2019/Community/Common7/Tools`)  
 `echo $PATH`
 
-• Check the Visual Studio environment variables (should be 14.0)  
+• Check the Visual Studio environment variables (should be 16.0)  
 `echo $VisualStudioVersion`
 
-• Check the include path (look for the include of the ucrt directory e.g. C:\Program Files (x86)\Windows Kits\10\include\10.0.15063.0\ucrt and the general includes C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\INCLUDE)  
-`echo $INCLUDE`
+• Check the include path (look for `C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Tools\MSVC\14.29.30133\include` and `C:\Program Files (x86)\Windows Kits\10\include\10.0.20348.0\ucrt`)
 
 • Navigate to a directory where you would like to build the libs. e.g.
 `cd /c/Lang/Java/javacpp/`
