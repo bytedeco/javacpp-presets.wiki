@@ -30,7 +30,7 @@ Caused by: java.lang.UnsatisfiedLinkError: /tmp/javacpp3216546462129/libjniFlyCa
     ... 16 more
 ```
 
-Unfortunately, Windows is not as cooperative: [The case of the DLL that refuses to load](https://blogs.msdn.microsoft.com/oldnewthing/20131127-00/?p=2553)
+Unfortunately, Windows is not as cooperative: [The case of the DLL that refuses to load](https://devblogs.microsoft.com/oldnewthing/20131127-00/?p=2553)
 
 Nevertheless, there is a way to obtain the same kind of information almost as easily on Windows using [Dependencies](https://github.com/lucasg/Dependencies).
 
